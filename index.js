@@ -31,7 +31,7 @@ app.get("/", async (req, res) => {
 });
 
 app.get("/games/:id/pin/:isPin", async (req, res) => {
-    res.render();
+
 })
 
 app.listen(PORT, () => {
