@@ -30,9 +30,26 @@ app.get("/", async (req, res) => {
     res.render("index", { FiveBestRateGame, PinGame });
 });
 
-app.get("/games/:id/pin/:isPin", async (req, res) => {
+app.get("/games/:id/pin", async (req, res) => {
+    const id = Number(req.params.id);
 
-})
+    const [game] = await db
+        .select()
+        .from(gamesTable)
+        .where(eq(gamesTable.id, id));
+
+    if (!game) {
+        return res.status(404).send("Jeu introuvable");
+    }
+
+    await db
+        .update(gamesTable)
+        .set({ isPin: !game.isPin })
+        .where(eq(gamesTable.id, id));
+
+    const referer = req.get("Referer");
+    res.redirect(referer || "/");
+});
 
 app.listen(PORT, () => {
     console.log(`Server is running on port : ${PORT}`);
