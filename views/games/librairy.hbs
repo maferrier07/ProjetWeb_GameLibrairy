@@ -1,14 +1,16 @@
 <div class="librairy">
     <div class="sideBarsLibrairy">
-        <form class="searchLibrairyForm">
-            <input type="text" class="searchLibrairyGameInput" placeholder="Rechercher par nom"/>
-        </form>
-        {{#each games}}
-            <a href="/games/{{this.id}}" class="sideBarsGameLink">
-                <img src="{{this.image}}" alt="{{this.name}}" width="20" height="20"/>
-                <h2 class="GameTitleSideBars">{{this.name}}</h2>
-            </a>
-        {{/each}}
+        <div class="sideBarsContent">
+            <form class="searchLibrairyForm">
+                <input type="text" class="searchLibrairyGameInput" placeholder="Rechercher par nom"/>
+            </form>
+            {{#each games}}
+                <a href="/games/{{this.id}}" class="sideBarsGameLink">
+                    <img src="{{this.image}}" alt="{{this.name}}" width="20" height="20"/>
+                    <h2 class="GameTitleSideBars">{{this.name}}</h2>
+                </a>
+            {{/each}}
+        </div>
     </div>
 
     <div class="gamesLibrairyBody">

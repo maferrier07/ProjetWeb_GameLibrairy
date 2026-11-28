@@ -312,6 +312,7 @@ svg.isPin {
 /*Librairy*/
 .librairy {
     display: flex;
+    flex: 1;
 }
 
 .gamesLibrairyBody {
@@ -323,9 +324,15 @@ svg.isPin {
 
 .sideBarsLibrairy {
     min-width: 300px;
-    height: 100vh;
     background-color: rgb(37, 41, 48);
     border-right: solid 2px rgb(31, 34, 39);
+}
+
+.sideBarsContent {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
 }
 
 .searchLibrairyForm {
