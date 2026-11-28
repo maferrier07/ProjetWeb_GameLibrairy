@@ -30,6 +30,15 @@ app.get("/", async (req, res) => {
     res.render("index", { FiveBestRateGame, PinGame });
 });
 
+app.get("/games", async (req, res) => {
+    const games = await db
+        .select()
+        .from(gamesTable)
+        .orderBy(desc(gamesTable.mark));
+
+    res.render("games/librairy", { games });
+});
+
 app.get("/games/:id/pin", async (req, res) => {
     const id = Number(req.params.id);
 
