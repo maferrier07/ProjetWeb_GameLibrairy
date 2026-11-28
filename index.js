@@ -30,6 +30,10 @@ app.get("/", async (req, res) => {
     res.render("index", { FiveBestRateGame, PinGame });
 });
 
+app.get("/games/:id/pin/:isPin", async (req, res) => {
+    res.render();
+})
+
 app.listen(PORT, () => {
     console.log(`Server is running on port : ${PORT}`);
 });

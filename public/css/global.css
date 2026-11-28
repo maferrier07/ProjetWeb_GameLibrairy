@@ -251,10 +251,11 @@ h2 {
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    transition: transform 0.2s ease;
 }
 
 .pinCard:hover {
-
+    transform: translateY(-15px);
 }
 
 .pin {
@@ -274,6 +275,7 @@ h2 {
 
 .pin:hover {
     transform: rotate(-45deg) scale(1.05);
+    background-color: rgb(202, 202, 179);
 }
 
 .pinGameInfo {
@@ -293,6 +295,10 @@ h2 {
 .pinGameInfo img {
     border-radius: 10px;
     filter: drop-shadow(2px 2px 5px rgb(15, 25, 36));
+}
+
+.isPin {
+    
 }
 
 /* FOOTER */
