@@ -222,26 +222,106 @@ h2 {
 .next { right: 20%; }
 
 
-/*GamePage*/
-.Gametitle {
+/* GAME PAGE */
+
+.gamePage {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.gameBack {
+    color: rgb(26, 159, 255);
+    text-decoration: none;
     font-family: 'Montserrat', sans-serif;
-    font-size: 70px;
-    margin-left: 2%;
-    margin-top: 40px;
-    margin-bottom: 20px;
 }
 
-.firstSection{
+.gameBack:hover {
+    text-decoration: underline;
+}
+
+.gameDetailsTitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    margin: 25px 0 15px;
+}
+
+.allGameTags {
     display: flex;
-    justify-content: space-between;
-    width:100%;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
 }
 
-.GameDescription {
-    margin-left : 2%;
+.gameTag {
+    background: rgb(23, 29, 37);
+    border: 1px solid rgb(26, 159, 255);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
 }
-.GameImage {
-    margin-right : 5%;
+
+.gameContent {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.gameImage {
+    width: 35%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+}
+a
+.gameInfos {
+    flex: 1;
+    font-family: 'Google Sans', sans-serif;
+    border-radius: 50px;
+    background-color: rgb(31, 49, 72);
+    border-color: rgb(32, 39, 48);
+    padding: 20px;
+}
+
+.gameInfos h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.gameDescription {
+    line-height: 1.7;
+    color: #d0d8e0;
+    margin: 0 0 30px;
+}
+
+.gameDetails {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 25px;
+}
+
+.gameDetails p {
+    margin: 5px 0;
+    font-size: 20px;
+}
+
+.gameDetails span {
+    display: block;
+    color: rgb(26, 159, 255);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.gameDetails a{
+    text-decoration: none;
+    color: #FFF;
+}
+
+.gameDetails a:hover{
+    text-decoration: none;
+    color: #d0d8e0;
 }
 
 /* FOOTER */
