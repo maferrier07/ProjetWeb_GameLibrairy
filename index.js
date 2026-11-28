@@ -75,6 +75,26 @@ app.get("/games/:id", async (req, res) => {
 
 });
 
+app.get("/editors/:id", async (req, res) => {
+
+    const editorID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const result = await db
+        .select()
+        .from(editorsTable)
+        .where(eq(editorsTable.id, editorID));
+
+    if (result.length === 0) {
+        return res.status(404).send("Editeur introuvable");
+    }
+
+    const editor = result[0];
+    // Affichage de la page
+    res.render("editors/editor", {editor});
+
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port : ${PORT}`);
 });
