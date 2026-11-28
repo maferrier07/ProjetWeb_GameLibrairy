@@ -233,7 +233,6 @@ h2 {
     gap: 50px 20px;
     justify-items: right;
     padding: 40px 40px;
-    width: 100%;
 }
 
 .gameCard {
@@ -282,7 +281,7 @@ h2 {
 .pin svg {
     stroke: black; /* Ajoute un contour */
     stroke-width: 3px;
-    fill: rgb(255, 255, 255)
+    fill: beige;
 }
 
 svg.isPin {
@@ -313,6 +312,13 @@ svg.isPin {
 /*Librairy*/
 .librairy {
     display: flex;
+}
+
+.gamesLibrairyBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;    
+    min-width: 0;   
 }
 
 .sideBarsLibrairy {
