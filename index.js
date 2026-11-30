@@ -39,7 +39,7 @@ app.get("/games", async (req, res) => {
     res.render("games/librairy", { games });
 });
 
-app.get("/games/:id/pin", async (req, res) => {
+app.post("/games/:id/pin", async (req, res) => {
     const id = Number(req.params.id);
 
     const [game] = await db
@@ -48,16 +48,17 @@ app.get("/games/:id/pin", async (req, res) => {
         .where(eq(gamesTable.id, id));
 
     if (!game) {
-        return res.status(404).send("Jeu introuvable");
+        return res.status(404).json({ error: "Jeu introuvable" });
     }
+
+    const isPin = !game.isPin;
 
     await db
         .update(gamesTable)
-        .set({ isPin: !game.isPin })
+        .set({ isPin })
         .where(eq(gamesTable.id, id));
 
-    const referer = req.get("Referer");
-    res.redirect(referer || "/");
+    res.json({ isPin });
 });
 
 app.listen(PORT, () => {
