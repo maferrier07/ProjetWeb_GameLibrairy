@@ -1,0 +1,18 @@
+<h1 class="gameModification">Modication de {{currentGame.[0].name}}</h1>
+
+<div>
+    <form class="modifyForm" method="post">
+        <label for="name">Name : </label>
+            <input type="text" id="name" name="name" value={{currentGame.[0].name}}><br>
+        <label for="releaseDate">Release Date : </label>
+            <input type="date" id="releaseDate" name="releaseDate" value={{currentGame.[0].releaseDate}}><br>
+        <label for="pegi">PEGI : </label>
+            <input type="number" id="pegi" name="pegi" value={{currentGame.[0].PEGI}}><br>
+        <label for="mark">Mark : </label>
+            <input type="number" id="mark" name="mark" value={{currentGame.[0].mark}}><br>
+        <label for="description">Description : </label>
+            <input type="text" id="description" name="description" value={{currentGame.[0].description}}><br>
+
+        <input type="submit" value="Modifier">
+    </form>
+</div>

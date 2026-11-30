@@ -1,12 +1,24 @@
 <h1 class="title">MODIFICATION</h1>
 
-<div class="modifyList"> 
+<div class="allModificationList">
+    <div class="tagList"> 
     <ul>
         {{#each allTag}}
         <li>
             {{feature}}
-            <a href="modify/{{id}}">Modifier</a>
+            <a href="modifyTag/{{id}}">Modifier</a>
         </li>
         {{/each}}
     </ul>
+    </div>
+    <div class="gameList">
+        <ul>
+            {{#each allGame}}
+            <li>
+                {{name}}
+                <a href="modifyGame/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
 </div>
