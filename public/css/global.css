@@ -338,30 +338,43 @@ svg.isPin {
 .searchLibrairyForm {
     display: flex;
     justify-content: center;
+    border-radius: 6px;
     margin: 4px;
     margin-top: 10px;
+    background-color: rgb(36, 38, 43);
+    margin-bottom: 15px;
+    padding-bottom: -15px;
 }
 
-.searchLibrairyGameInput {
+.searchLibrairyGameTextInput {
     border: none;
     background-color: rgb(36, 38, 43);
     border-radius: 6px;
     padding: 9px;
-    width: 90%;
+    width: 80%;
     color: #fff;
     transition: background-color 0.1s ease, box-shadow 0.1s ease;
-    margin-bottom: 15px;
 }
 
-.searchLibrairyGameInput:hover {
+.searchLibrairyGameTextInput:hover {
     background-color: rgb(36, 39, 51);
     box-shadow: rgb(0, 0, 0) inset 1px 1px 5px;
 }
 
-.searchLibrairyGameInput:focus {
+.searchLibrairyGameTextInput:focus {
     outline: none;
     background-color: rgb(27, 28, 32);
     box-shadow: #000 inset 4px;
+}
+
+.searchMenuButton {
+    border: none;
+    border-radius: 6px;
+    background-color: rgb(36, 38, 43);
+}
+
+.searchMenuButton:hover {
+    background-color: rgb(62, 64, 71);
 }
 
 .sideBarsGameLink {

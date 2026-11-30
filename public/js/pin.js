@@ -1,7 +1,7 @@
 document.addEventListener("click", async (event) => {
     const pin = event.target.closest(".pin");
     if (!pin) return;
-e
+
     event.preventDefault();
 
     try {
