@@ -1,7 +1,7 @@
 <h1 class="gameModification">Modication de {{currentGame.[0].name}}</h1>
 
 <div>
-    <form id="modifyForm" method="post">
+    <form id="modifyGameForm" method="post">
         <label for="name">Name : </label>
             <input type="text" id="name" name="name" value="{{currentGame.[0].name}}"><br>
         <label for="releaseDate">Release Date : </label>
@@ -28,3 +28,5 @@
         <input type="submit" value="Modifier">
     </form>
 </div>
+
+<script src="/js/verificationModification.js"></script>

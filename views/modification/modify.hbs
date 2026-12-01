@@ -2,33 +2,36 @@
 
 <div class="allModificationList">
     <div class="tagList"> 
-    <ul>
-        {{#each allTag}}
-        <li>
-            {{feature}}
-            <a href="modifyTag/{{id}}">Modifier</a>
-        </li>
-        {{/each}}
-    </ul>
+        <h2 class="modifyTitle">Tags</h2>
+        <ul class="modifyList">
+            {{#each allTag}}
+            <li>
+                {{feature}}
+                <a class="modifyEdit" href="modifyTag/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
     </div>
 
     <div class="gameList">
-        <ul>
+        <h2 class="modifyTitle">Jeux</h2>
+        <ul class="modifyList">
             {{#each allGame}}
             <li>
                 {{name}}
-                <a href="modifyGame/{{id}}">Modifier</a>
+                <a class="modifyEdit" href="modifyGame/{{id}}">Modifier</a>
             </li>
             {{/each}}
         </ul>
     </div>
 
     <div class="editorList">
-        <ul>
+        <h2 class="modifyTitle">Editeurs</h2>
+        <ul class="modifyList">
             {{#each allEditor}}
             <li>
                 {{name}}
-                <a href="modifyEditor/{{id}}">Modifier</a>
+                <a class="modifyEdit" href="modifyEditor/{{id}}">Modifier</a>
             </li>
             {{/each}}
         </ul>
