@@ -11,12 +11,24 @@
         {{/each}}
     </ul>
     </div>
+
     <div class="gameList">
         <ul>
             {{#each allGame}}
             <li>
                 {{name}}
                 <a href="modifyGame/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+
+    <div class="editorList">
+        <ul>
+            {{#each allEditor}}
+            <li>
+                {{name}}
+                <a href="modifyEditor/{{id}}">Modifier</a>
             </li>
             {{/each}}
         </ul>

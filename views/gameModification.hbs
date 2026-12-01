@@ -12,6 +12,18 @@
             <input type="number" id="mark" name="mark" value={{currentGame.[0].mark}}><br>
         <label for="description">Description : </label>
             <input type="text" id="description" name="description" value={{currentGame.[0].description}}><br>
+        <!--Liste des editeurs-->
+        <label for="editor">Editeur : </label>
+        <select name="editor" id="editor">
+            {{#each allEditor}}
+            <!-- ../ permet de retourner a la racine-->
+                {{#if (eq ../currentGame.[0].editorID id)}}
+                <option value={{id}} selected>{{name}}</option>
+                {{else}}
+                <option value={{id}}>{{name}}</option>
+                {{/if}}
+            {{/each}}
+        </select>
 
         <input type="submit" value="Modifier">
     </form>

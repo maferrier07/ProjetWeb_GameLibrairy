@@ -1,0 +1,21 @@
+<h1 class="editorModification">Modification de {{currentEditor.[0].name}}</h1>
+
+<div>
+    <form class="modifyForm" method="post">
+        <label for="name">Name : </label>
+            <input type="text" name="name" id="name" value={{currentEditor.[0].name}}>
+        <label for="birthDate">Birth date : </label>
+            <input type="date" name="birthDate" id="birthDate" value={{currentEditor.[0].birthDate}}>
+        <label for="nationality">Nationality : </label>
+            <select name="nationality" id="nationality">
+                {{#each allNationality}}
+                    {{#if (eq ../currentEditor.[0].nationality id)}}
+                    <option value={{id}} selected>{{country}}</option>
+                    {{else}}
+                    <option value={{id}}>{{country}}</option>
+                    {{/if}}
+                {{/each}}
+            </select>
+        <input type="submit" value="Envoyer">
+    </form>
+</div>
