@@ -408,6 +408,7 @@ svg.isPin {
 }
 
 .gameDetails a{
+    text-decoration: underline;
     color: #FFF;
 }
 
@@ -437,6 +438,9 @@ svg.isPin {
     font-family: 'Montserrat', sans-serif;
     font-size: 45px;
     margin: 25px 0 15px;
+
+}
+
 .gamesLibrairyBody {
     display: flex;
     flex-direction: column;
