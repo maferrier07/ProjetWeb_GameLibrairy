@@ -45,7 +45,7 @@ app.get("/modify", async (req, res) => {
         .select()
         .from(editorsTable);
 
-    res.render("modify", {allTag, allGame, allEditor});
+    res.render("modification/modify", {allTag, allGame, allEditor});
 });
 
 
@@ -55,7 +55,7 @@ app.get("/modifyTag/:id", async(req, res) => {
         .select({feature: tagsTable.feature})
         .from(tagsTable)
         .where(eq(tagsTable.id, req.params.id));
-    res.render("tagModification", {currentFeature});
+    res.render("modification/tagModification", {currentFeature});
 });
 //Modification des tags dans la base et redirection
 app.post("/modifyTag/:id", async(req, res) => {
@@ -63,7 +63,7 @@ app.post("/modifyTag/:id", async(req, res) => {
         .update(tagsTable)
         .set({feature: req.body.feature})
         .where(eq(tagsTable.id, req.params.id));
-    res.status(204).redirect('/');
+    res.status(201).redirect('/');
 });
 
 
@@ -84,7 +84,7 @@ app.get("/modifyGame/:id", async (req,res) => {
         .select()
         .from(editorsTable);
 
-    res.render("gameModification", {currentGame, allEditor});
+    res.render("modification/gameModification", {currentGame, allEditor});
 });
 
 //Modification des jeux dans la base
@@ -100,7 +100,7 @@ app.post("/modifyGame/:id", async(req, res)=> {
         })
         .where(eq(gamesTable.id, req.params.id));
 
-    res.status(204).redirect("/");
+    res.status(201).redirect("/");
 });
 
 
@@ -118,20 +118,20 @@ app.get("/modifyEditor/:id", async(req, res) => {
         .from(nationality);
         
 
-    res.render("editorModification", {currentEditor, allNationality});
+    res.render("modification/editorModification", {currentEditor, allNationality});
 });
 
 //Modification des editeurs dans la base
-app.post("modifyEditor/:id", async (req,res) => {
+app.post("/modifyEditor/:id", async (req,res) => {
     const modify = await db
         .update(editorsTable)
         .set({name: req.body.name,
-            birthdate: req.body.birthdate,
+            birthDate: req.body.birthdate,
             nationality: req.body.nationality
         })
         .where(eq(editorsTable.id, req.params.id));
 
-    res.sendStatus(204).redirect("/");
+    res.status(201).redirect("/");
 });
 
 app.listen(PORT, () => {

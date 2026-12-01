@@ -3,9 +3,9 @@
 <div>
     <form class="modifyForm" method="post">
         <label for="name">Name : </label>
-            <input type="text" name="name" id="name" value={{currentEditor.[0].name}}>
-        <label for="birthDate">Birth date : </label>
-            <input type="date" name="birthDate" id="birthDate" value={{currentEditor.[0].birthDate}}>
+            <input type="text" name="name" id="name" value="{{currentEditor.[0].name}}">
+        <label for="birthdate">Birth date : </label>
+            <input type="date" name="birthdate" id="birthdate" value={{currentEditor.[0].birthDate}}>
         <label for="nationality">Nationality : </label>
             <select name="nationality" id="nationality">
                 {{#each allNationality}}
