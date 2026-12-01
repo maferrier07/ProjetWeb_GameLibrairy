@@ -13,7 +13,7 @@ hbs.registerPartials(path.join(__dirname, "views", "partials"));
 app.use(express.static("public"));
 
 const db = require("./db");
-const { gamesTable } = require("./db/schema");
+const {gamesTable, editorsTable, tagsTable, gameTags} = require("./db/schema");
 const { desc, eq } = require("drizzle-orm");
 
 app.get("/", async (req, res) => {
@@ -59,6 +59,76 @@ app.post("/games/:id/pin", async (req, res) => {
         .where(eq(gamesTable.id, id));
 
     res.json({ isPin });
+});
+
+app.get("/games/:id", async (req, res) => {
+
+    const gameID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const result = await db
+        .select({
+            game: gamesTable,
+            editor: editorsTable.name
+        })
+        .from(gamesTable)
+        .leftJoin(
+            editorsTable,
+            eq(gamesTable.editorID, editorsTable.id)
+        )
+        .where(eq(gamesTable.id, gameID));
+
+    if (result.length === 0) {
+        return res.status(404).send("Jeu introuvable");
+    }
+
+    const game = result[0].game;
+    const editor = result[0].editor;
+
+    // Récupération des tags du jeu
+    const tags = await db
+        .select({
+            name: tagsTable.feature
+        })
+        .from(gameTags)
+        .innerJoin(
+            tagsTable,
+            eq(gameTags.tagID, tagsTable.id)
+        )
+        .where(eq(gameTags.gameID, game.id));
+
+    const tagNames = [];
+
+    for (const tag of tags) {
+        tagNames.push(tag.name);
+    }
+    // Affichage de la page
+    res.render("games/details", {
+        game,
+        editor: editor || "Éditeur inconnu",
+        tags: tagNames
+    });
+
+});
+
+app.get("/editors/:id", async (req, res) => {
+
+    const editorID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const result = await db
+        .select()
+        .from(editorsTable)
+        .where(eq(editorsTable.id, editorID));
+
+    if (result.length === 0) {
+        return res.status(404).send("Editeur introuvable");
+    }
+
+    const editor = result[0];
+    // Affichage de la page
+    res.render("editors/editor", {editor});
+
 });
 
 app.listen(PORT, () => {

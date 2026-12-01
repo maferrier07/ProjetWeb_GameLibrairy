@@ -315,6 +315,128 @@ svg.isPin {
     flex: 1;
 }
 
+/* GAME PAGE */
+
+.gamePage {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.gameBack {
+    color: rgb(26, 159, 255);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.gameBack:hover {
+    text-decoration: underline;
+}
+
+.gameDetailsTitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    margin: 25px 0 15px;
+}
+
+.allGameTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.gameTag {
+    background: rgb(23, 29, 37);
+    border: 1px solid rgb(26, 159, 255);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+}
+
+.gameContent {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.gameImage {
+    width: 35%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+}
+
+.gameInfos {
+    flex: 1;
+    font-family: 'Google Sans', sans-serif;
+    border-radius: 50px;
+    background-color: rgb(31, 49, 72);
+    border-color: rgb(32, 39, 48);
+    padding: 20px;
+}
+
+.gameInfos h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.gameDescription {
+    line-height: 1.7;
+    color: #d0d8e0;
+    margin: 0 0 30px;
+}
+
+.gameDetails {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 25px;
+}
+
+.gameDetails p {
+    margin: 5px 0;
+    font-size: 20px;
+}
+
+.gameDetails span {
+    display: block;
+    color: rgb(26, 159, 255);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.gameDetails a{
+    color: #FFF;
+}
+
+.gameDetails a:hover{
+    color: #d0d8e0;
+}
+
+/*EDITOR PAGE*/
+
+.editorPage {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.editorBack {
+    color: rgb(26, 159, 255);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.editorBack:hover {
+    text-decoration: underline;
+}
+
+.editorName {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    margin: 25px 0 15px;
 .gamesLibrairyBody {
     display: flex;
     flex-direction: column;
