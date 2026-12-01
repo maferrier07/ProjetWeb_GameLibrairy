@@ -15,71 +15,25 @@
     <button class="next">&#10095;</button>
 </div>
 
-<h1 class="title">GAMES</h1>
+<h1 class="title">FAVORITES GAMES</h1>
 
-<p>
-    idshfiujh
-    sdifuisqdhfik
-    sikidqhfhqsidf
-    sdifisdhfiqs
-    oushdfiuhqisodf
-</p>
+<br>
 
-<script>
-    let idInterval;
+<div class="gamesList">
+    {{#each PinGame}}
+        <div class="gameCard">
+            <a href="#" class="pin" data-id="{{this.id}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" height="40px" width="40px" fill="#000000" class="isPin"><path d="M26.5,7.78V20.89l3.08,2.83q0.22,0.22 0.32,0.48T30,24.74v0.8q0,0.59-0.4,0.98t-0.99,0.4H21.39v9.81q0,0.59-0.4,0.99T20,38.11t-0.99-0.4t-0.4-0.99V26.92H11.39q-0.59,0-0.99-0.4T10,25.53v-0.8q0-0.28 0.1-0.53t0.32-0.48l2.92-2.83V7.78H12.78q-0.59,0-0.99-0.4t-0.4-0.99t0.4-0.99T12.78,5H27.06q0.59,0 0.99,0.4t0.4,0.99t-0.4,0.99t-0.99,0.4H26.5Z"/></svg></a>
+            <a href="/games/{{this.id}}">
+                <div class="GameInfo">
+                    <img class="gamesImg" src="{{this.image}}" alt="{{this.name}}" width="250" height="250"/>
+                    <h2 class="GameTitle">{{this.name}}</h2>
+                </div>
+            </a>
+        </div>
+        
+    {{/each}}
+</div>
 
-    const slides = document.querySelectorAll(".slide");
-    const total = slides.length;
-    let index = 0;
 
-    // modulo qui gère aussi les nombres négatifs
-    function mod(n, m) {
-        return ((n % m) + m) % m;
-    }
-
-    async function afficherImg() {
-        if (total === 0) return;
-
-        const half = Math.floor(total / 2);
-
-        slides.forEach((slide, i) => {
-            // décalage signé le plus court entre cette image et l'image courante
-            const d = mod(i - index + half, total) - half;
-
-            slide.classList.remove("current", "prevImg", "nextImg", "far-left", "far-right");
-
-            if (d === 0) slide.classList.add("current");
-            else if (d === -1) slide.classList.add("prevImg");
-            else if (d === 1) slide.classList.add("nextImg");
-            else if (d < 0) slide.classList.add("far-left");
-            else slide.classList.add("far-right");
-        });
-    }
-
-    document.querySelector(".next").addEventListener("click", () => {
-        index = mod(index + 1, total);
-        afficherImg();
-        clearInterval(idInterval);
-        setTimeout(() => defileAuto(), 6000);
-    });
-
-    document.querySelector(".prev").addEventListener("click", () => {
-        index = mod(index - 1, total);
-        afficherImg();
-        clearInterval(idInterval);
-        setTimeout(() => defileAuto(), 6000);
-    });
-
-    function changeImg() {
-        index = mod(index + 1, total);
-        afficherImg();
-    }
-
-    function defileAuto() {
-        clearInterval(idInterval);
-        idInterval = setInterval(() => changeImg(), 8000)
-    }
-
-    defileAuto();
-    afficherImg();
-</script>
+<script src="/js/sliderDef.js"></script>
+<script src="/js/pin.js"></script>
