@@ -26,7 +26,9 @@ app.get("/", async (req, res) => {
     const PinGame = await db
         .select()
         .from(gamesTable)
-        .where(eq(gamesTable.isPin, true));
+        .where(eq(gamesTable.isPin, true))
+        .orderBy(gamesTable.name);
+
     res.render("index", { FiveBestRateGame, PinGame });
 });
 
@@ -34,7 +36,7 @@ app.get("/games", async (req, res) => {
     const games = await db
         .select()
         .from(gamesTable)
-        .orderBy(desc(gamesTable.mark));
+        .orderBy(gamesTable.name);;
 
     res.render("games/librairy", { games });
 });

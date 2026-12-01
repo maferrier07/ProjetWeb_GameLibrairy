@@ -231,7 +231,7 @@ h2 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 50px 20px;
-    justify-items: right;
+    justify-items: center;
     padding: 40px 40px;
 }
 
@@ -313,6 +313,86 @@ svg.isPin {
 .librairy {
     display: flex;
     flex: 1;
+}
+
+.gamesLibrairyBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;    
+    min-width: 0;   
+}
+
+.sideBarsLibrairy {
+    min-width: 300px;
+    background-color: rgb(37, 41, 48);
+    border-right: solid 2px rgb(31, 34, 39);
+}
+
+.sideBarsContent {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
+/*.searchLibrairyForm {
+    display: flex;
+    justify-content: center;
+    border-radius: 6px;
+    margin: 4px;
+    margin-top: 10px;
+    background-color: rgb(36, 38, 43);
+    margin-bottom: 15px;
+    padding-bottom: -15px;
+}
+
+.searchLibrairyGameTextInput {
+    border: none;
+    background-color: rgb(36, 38, 43);
+    border-radius: 6px;
+    padding: 9px;
+    width: 80%;
+    color: #fff;
+    transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.searchLibrairyGameTextInput:hover {
+    background-color: rgb(36, 39, 51);
+    box-shadow: rgb(0, 0, 0) inset 1px 1px 5px;
+}
+
+.searchLibrairyGameTextInput:focus {
+    outline: none;
+    background-color: rgb(27, 28, 32);
+    box-shadow: #000 inset 4px;
+}
+
+.searchMenuButton {
+    border: none;
+    border-radius: 6px;
+    background-color: rgb(36, 38, 43);
+}
+
+.searchMenuButton:hover {
+    background-color: rgb(62, 64, 71);
+}*/
+
+.sideBarsGameLink {
+    padding: 4px;
+    display: flex;
+    gap: 8px;
+    margin: 4px;
+    margin-left: 7px;
+}
+
+.sideBarsGameLink:hover {
+    background-color: rgb(57, 61, 70);
+}
+
+.GameTitleSideBars {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 15;
 }
 
 /* GAME PAGE */
@@ -439,86 +519,6 @@ svg.isPin {
     font-size: 45px;
     margin: 25px 0 15px;
 
-}
-
-.gamesLibrairyBody {
-    display: flex;
-    flex-direction: column;
-    flex: 1;    
-    min-width: 0;   
-}
-
-.sideBarsLibrairy {
-    min-width: 300px;
-    background-color: rgb(37, 41, 48);
-    border-right: solid 2px rgb(31, 34, 39);
-}
-
-.sideBarsContent {
-    position: sticky;
-    top: 0;
-    max-height: 100vh;
-    overflow-y: auto;
-}
-
-.searchLibrairyForm {
-    display: flex;
-    justify-content: center;
-    border-radius: 6px;
-    margin: 4px;
-    margin-top: 10px;
-    background-color: rgb(36, 38, 43);
-    margin-bottom: 15px;
-    padding-bottom: -15px;
-}
-
-.searchLibrairyGameTextInput {
-    border: none;
-    background-color: rgb(36, 38, 43);
-    border-radius: 6px;
-    padding: 9px;
-    width: 80%;
-    color: #fff;
-    transition: background-color 0.1s ease, box-shadow 0.1s ease;
-}
-
-.searchLibrairyGameTextInput:hover {
-    background-color: rgb(36, 39, 51);
-    box-shadow: rgb(0, 0, 0) inset 1px 1px 5px;
-}
-
-.searchLibrairyGameTextInput:focus {
-    outline: none;
-    background-color: rgb(27, 28, 32);
-    box-shadow: #000 inset 4px;
-}
-
-.searchMenuButton {
-    border: none;
-    border-radius: 6px;
-    background-color: rgb(36, 38, 43);
-}
-
-.searchMenuButton:hover {
-    background-color: rgb(62, 64, 71);
-}
-
-.sideBarsGameLink {
-    padding: 4px;
-    display: flex;
-    gap: 8px;
-    margin: 4px;
-    margin-left: 7px;
-}
-
-.sideBarsGameLink:hover {
-    background-color: rgb(57, 61, 70);
-}
-
-.GameTitleSideBars {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 15;
 }
 
 /* FOOTER */
