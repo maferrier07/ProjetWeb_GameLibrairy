@@ -9,9 +9,15 @@ const path = require("path");
 app.set("view engine", "hbs"); // On définit le moteur de template que Express va utiliser
 app.set("views", path.join(__dirname, "views")); // On définit le dossier des vues (dans lequel se trouvent les fichiers .hbs)
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
+
 hbs.registerHelper('eq', function (a, b){
     return a === b;
-})
+});
+hbs.registerHelper('formatDate', function(date) {
+    if(!date)
+        return '';
+    return new Date(date).toISOString().split('T')[0];
+});
 
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true})); //Utile pour recuperer les valeurs des posts
