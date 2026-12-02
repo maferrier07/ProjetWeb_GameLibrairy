@@ -16,6 +16,17 @@ const db = require("./db");
 const {gamesTable, editorsTable, tagsTable, gameTags} = require("./db/schema");
 const { desc, eq } = require("drizzle-orm");
 
+const multer = require("multer");
+const upload = multer({
+    fileFilter(req, file, cb) {
+        if(!file.originalname.match(/\.(jpg|jpeg|png)$/)) {
+            return cb( new Error('Please upload a valid image file'))
+        }   
+        cb(undefined, true)
+    },
+    dest: '/public/uploads/' 
+});
+
 app.get("/", async (req, res) => {
     const FiveBestRateGame = await db
         .select()
@@ -36,7 +47,7 @@ app.get("/games", async (req, res) => {
     const games = await db
         .select()
         .from(gamesTable)
-        .orderBy(gamesTable.name);;
+        .orderBy(gamesTable.name);
 
     res.render("games/librairy", { games });
 });

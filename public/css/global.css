@@ -451,7 +451,7 @@ svg.isPin {
 .gameInfos {
     flex: 1;
     font-family: 'Google Sans', sans-serif;
-    border-radius: 50px;
+    border-radius: 10px;
     background-color: rgb(31, 49, 72);
     border-color: rgb(32, 39, 48);
     padding: 20px;
