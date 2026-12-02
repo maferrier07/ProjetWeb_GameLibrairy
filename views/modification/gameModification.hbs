@@ -1,6 +1,6 @@
-<h1 class="gameModification">Modication de {{currentGame.[0].name}}</h1>
+<h1 class="gameModification">Modification de {{currentGame.[0].name}}</h1>
 
-<div>
+<div class="modifyGameForm">
     <form id="modifyGameForm" method="post">
         <label for="name">Name : </label>
             <input type="text" id="name" name="name" value="{{currentGame.[0].name}}"><br>
@@ -23,9 +23,9 @@
                 <option value={{id}}>{{name}}</option>
                 {{/if}}
             {{/each}}
-        </select>
+        </select><br>
 
-        <input type="submit" value="Modifier">
+        <input class="modifyEdit" type="submit" value="Modifier">
     </form>
 </div>
 
