@@ -1,0 +1,19 @@
+<h1>Add Game Publisher</h1>
+
+<form action="addingEditor" method="POST">
+    <label for="">Nom</label>
+    <input type="text" name="EName"> <br>
+
+    <label for="">Date de sortie</label>
+    <input type="date"name="EDate"> <br>
+
+    <label for="">Nationality</label>
+    <select name="ENatio">
+        <option value="">-------------</option>
+        {{#each Natio}}
+            <option value={{this.id}}>{{this.country}}</option>
+        {{/each}}
+    </select><br>
+
+    <input type="submit">
+</form>

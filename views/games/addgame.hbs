@@ -1,0 +1,35 @@
+<h1>Add game</h1>
+
+<form action="addingGame" method="POST">
+    <label for="">Nom</label>
+    <input type="text" name="GName"> <br>
+
+    <label for="">Date de sortie</label>
+    <input type="date" name="" name="GDate"> <br>
+
+    <label for="">Pegi</label>
+    <input type="text" id="GPegi" name="GPegi"> <br>
+
+    <label for="">Note</label>
+    <input type="text" name="GMark"> <br>
+    
+    <label for="">Description</label>
+    <input type="text" name="GDesc"> <br>
+
+    <label for="">Editeur</label>
+    <select name="GEditor">
+        <option value="">-------------</option>
+        {{#each Editors}}
+            <option value={{this.id}}>{{this.name}}</option>
+        {{/each}}
+    </select><br>
+
+    <label for="">Tag</label>
+    <select name="GTag">
+        <option value="">-------------</option>
+        {{#each Tags}}
+            <option value={{this.id}}>{{this.name}}</option>
+        {{/each}}
+    </select><br>
+    <input type="submit">
+</form>
