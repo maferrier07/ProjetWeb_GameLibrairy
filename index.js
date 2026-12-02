@@ -16,17 +16,6 @@ const db = require("./db");
 const {gamesTable, editorsTable, tagsTable, gameTags} = require("./db/schema");
 const { desc, eq } = require("drizzle-orm");
 
-const multer = require("multer");
-const upload = multer({
-    fileFilter(req, file, cb) {
-        if(!file.originalname.match(/\.(jpg|jpeg|png)$/)) {
-            return cb( new Error('Please upload a valid image file'))
-        }   
-        cb(undefined, true)
-    },
-    dest: '/public/uploads/' 
-});
-
 app.get("/", async (req, res) => {
     const FiveBestRateGame = await db
         .select()
@@ -123,6 +112,20 @@ app.get("/games/:id", async (req, res) => {
     });
 
 });
+
+app.get("/editors", async (req, res) => {
+
+    const editorID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const editors = await db
+        .select()
+        .from(editorsTable)
+
+    // Affichage de la page
+    res.render("editors/editors", {editors});
+
+})
 
 app.get("/editors/:id", async (req, res) => {
 
