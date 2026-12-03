@@ -11,6 +11,7 @@ document.addEventListener("click", async (event) => {
 
     try {
         // On crée une Promise qui permet de rester sur la page et de faire appelle à la méthode POST sur l'url de pin du jeu
+        // La méthode fetch permet d'envoyer des requetes http asynchrone
         const response = await fetch(`/games/${pin.dataset.id}/pin`, {
             method: "POST",
         });

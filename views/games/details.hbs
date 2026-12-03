@@ -7,7 +7,7 @@
     {{#if tags.length}}
         <div class="allGameTags">
             {{#each tags}}
-                <span class="gameTag">{{this}}</span>
+                <a href="/tags/{{this.tagID}}" class="gameTag">{{this.tagName}}</a>
             {{/each}}
         </div>
     {{/if}}
