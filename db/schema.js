@@ -17,7 +17,7 @@ const gamesTable = sqliteTable("games", {
 const editorsTable = sqliteTable("editors", {
     id : integer("id").primaryKey({autoIncrement:true}),
     name : char("editorName").unique(),
-    birthDate : date("birthDate"),
+    birthDate : integer("birthDate"),
     nationality : integer("IDnationality").references(() => nationality.id)
 });
 

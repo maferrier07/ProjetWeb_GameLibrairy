@@ -3,11 +3,11 @@ const { gamesTable, nationality, editorsTable, tagsTable, gameTags } = require("
 const { countries, ImgToUrl, GetNationalityID, GetTagsID, getEditorID } = require("../utils");
 
 const editors = [
-    { birthdate : "1889", name : "Nintendo", nationality : GetNationalityID("Japan") },
-    { birthdate : "1998", name : "Rockstar", nationality : GetNationalityID("United States") },
-    { birthdate : "1979", name : "Activision", nationality : GetNationalityID("United States") },
-    { birthdate : "2009", name : "Mojang", nationality : GetNationalityID("Sweden") },
-    { birthdate : "1991", name : "Epic Games", nationality : GetNationalityID("United States") }
+    { birthDate : "1889", name : "Nintendo", nationality : GetNationalityID("Japan") },
+    { birthDate : "1998", name : "Rockstar", nationality : GetNationalityID("United States") },
+    { birthDate : "1979", name : "Activision", nationality : GetNationalityID("United States") },
+    { birthDate : "2009", name : "Mojang", nationality : GetNationalityID("Sweden") },
+    { birthDate : "1991", name : "Epic Games", nationality : GetNationalityID("United States") }
 
 ];
 
