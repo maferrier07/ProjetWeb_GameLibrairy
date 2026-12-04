@@ -428,12 +428,12 @@ app.get("/delete/editor/:id", async (req,res) =>{
     res.redirect("/");
 });
 
-app.use((req, res) => {
+app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).send("Something gone wrong !");
 });
 
-app.use((err, req, res, next) => {
+app.use((req, res) => {
     res.status(404).send("Ressource Not Found");
 });
 
