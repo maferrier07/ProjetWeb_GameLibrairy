@@ -10,17 +10,7 @@ app.set("view engine", "hbs"); // On définit le moteur de template que Express 
 app.set("views", path.join(__dirname, "views")); // On définit le dossier des vues (dans lequel se trouvent les fichiers .hbs)
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
 
-/*const { eq } = require("drizzle-orm");
 
-app.use(express.static("public"));
-app.use(express.urlencoded({extended: true}));
-
-const db = require("./db");
-const { gamesTable } = require("./db/schema");
-const { nationality } = require("./db/schema");
-const { tagsTable } = require("./db/schema");
-const { editorsTable } = require("./db/schema");
-const { desc } = require("drizzle-orm");*/
 const { features } = require("process");
 hbs.registerHelper('eq', function (a, b){
     return a === b;
