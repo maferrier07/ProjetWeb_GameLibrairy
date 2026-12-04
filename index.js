@@ -23,8 +23,9 @@ app.use(express.static("public"));
 app.use(express.urlencoded({extended: true})); //Utile pour recuperer les valeurs des posts
 
 const db = require("./db");
-const {gamesTable, editorsTable, tagsTable, gameTags} = require("./db/schema");
+const {gamesTable, editorsTable, tagsTable, gameTags, nationality} = require("./db/schema");
 const { desc, eq } = require("drizzle-orm");
+const { countries } = require("./utils");
 
 app.get("/", async (req, res) => {
     const FiveBestRateGame = await db
@@ -77,7 +78,6 @@ app.get("/games/:id", async (req, res) => {
 
     const gameID = Number(req.params.id);
 
-    // Récupération du jeu et de son éditeur
     const result = await db
         .select({
             game: gamesTable,
@@ -124,23 +124,34 @@ app.get("/games/:id", async (req, res) => {
 });
 
 app.get("/editors/:id", async (req, res) => {
-
     const editorID = Number(req.params.id);
 
-    // Récupération du jeu et de son éditeur
     const result = await db
-        .select()
+        .select({
+            id: editorsTable.id,
+            name: editorsTable.name,
+            birthDate: editorsTable.birthDate,
+            nationality: nationality.country
+        })
         .from(editorsTable)
+        .leftJoin(
+            nationality,
+            eq(editorsTable.nationality, nationality.id)
+        )
         .where(eq(editorsTable.id, editorID));
 
     if (result.length === 0) {
-        return res.status(404).send("Editeur introuvable");
+        return res.status(404).send("Éditeur introuvable");
     }
 
     const editor = result[0];
-    // Affichage de la page
-    res.render("editors/editor", {editor});
 
+    const games = await db
+        .select()
+        .from(gamesTable)
+        .where(eq(gamesTable.editorID, editorID));
+
+    res.render("editors/editor", { editor, games });
 });
 
 /////Modification/////
