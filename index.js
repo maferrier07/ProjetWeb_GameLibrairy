@@ -252,7 +252,8 @@ app.get("/modifyGame/:id", async (req,res) => {
             releaseDate: gamesTable.releaseDate,
             PEGI: gamesTable.PEGI,
             mark: gamesTable.mark,
-            description: gamesTable.description
+            description: gamesTable.description,
+            gameID : gamesTable.id
         })
         .from(gamesTable)
         .where(eq(gamesTable.id, req.params.id));
@@ -261,12 +262,20 @@ app.get("/modifyGame/:id", async (req,res) => {
         .select()
         .from(editorsTable);
 
-    res.render("modification/gameModification", {currentGame, allEditor});
+    const relationTag = await db
+        .select()
+        .from(gameTags);
+
+    const allTag = await db
+        .select()
+        .from(tagsTable);
+
+    res.render("modification/gameModification", {currentGame, allEditor, relationTag, allTag});
 });
 
 //Modification des jeux dans la base
 app.post("/modifyGame/:id", async(req, res)=> {
-    const modify = await db 
+    const modifyGame = await db 
         .update(gamesTable)
         .set({releaseDate: req.body.releaseDate,
             editorID: req.body.editor,
@@ -276,6 +285,31 @@ app.post("/modifyGame/:id", async(req, res)=> {
             description: req.body.description
         })
         .where(eq(gamesTable.id, req.params.id));
+
+    if (!Array.isArray(req.body.tag))
+    {
+        const modifyTagAssociation = await db
+            .update(gameTags)
+            .set({tagID : req.body.tag})
+            .where(eq(gameTags.gameID, req.params.id));
+    }
+    else{
+        for (let i = 0; i < req.body.tag.length; ++i)
+        {
+            await db
+                .delete(gameTags)
+                .where(eq(gameTags.gameID, req.params.id));
+        }
+
+        for (let i = 0; i < req.body.tag.length; ++i)
+        {
+            await db
+                .insert(gameTags)
+                .values({gameID : req.params.id,
+                    tagID : req.body.tag[i]}
+                );
+        }
+    }
 
     res.status(201).redirect("/");
 });
