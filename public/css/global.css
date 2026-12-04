@@ -521,6 +521,12 @@ svg.isPin {
     transform: translateY(-15px);
 }
 
+.editorLink {
+    display: block;       /* le lien occupe toute la carte */
+    text-decoration: none;
+    color: inherit;
+}
+
 /*EDITOR PAGE*/
 
 .editorPage {
@@ -681,7 +687,7 @@ svg.isPin {
 }
 
 
-/*Add button*/
+/*button*/
 .headerLibrairy {
     display:grid;
     grid-template-columns: 1fr auto 1fr;
@@ -716,6 +722,44 @@ svg.isPin {
     border-radius: 12px;
 
     cursor: pointer;
+}
+
+.deleteButtonCard {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+
+  padding: 6px 12px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  border-radius: 8px;
+
+}
+
+.deleteButton {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+
+  padding: 4px 10px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  border-radius: 8px;
+
 }
 
 /* FOOTER */

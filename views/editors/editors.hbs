@@ -7,12 +7,14 @@
         <br>
         <div class="gamesList">
             {{#each editors}}
-                <a href="/editors/{{this.id}}" class="editorCard">
-                    <div class="GameInfo">
-                        <h2 class="GameTitle">{{this.name}}</h2>
-                    </div>
-                </a>
-                
+                <div class="editorCard">
+                    <a href="/editors/{{this.id}}" class="editorLink">
+                        <div class="GameInfo">
+                            <h2 class="GameTitle">{{this.name}}</h2>
+                        </div>
+                    </a>
+                    <a href="/delete/editor/{{this.id}}" class="deleteButton">delete</a>
+                </div>
             {{/each}}
         </div>
     </div>
