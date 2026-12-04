@@ -1,0 +1,16 @@
+<div class="librairy">
+    <div class="gamesLibrairyBody">
+        <h1 class="title">EDITORS</h1>
+        <br>
+        <div class="gamesList">
+            {{#each editors}}
+                <a href="/editors/{{this.id}}" class="editorCard">
+                    <div class="GameInfo">
+                        <h2 class="GameTitle">{{this.name}}</h2>
+                    </div>
+                </a>
+                
+            {{/each}}
+        </div>
+    </div>
+</div>

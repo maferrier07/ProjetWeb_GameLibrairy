@@ -15,7 +15,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "initProject": "npm init -y && npm install",
+    "initProject": "npm init -y && npm install && cp .env.example .env",
     "initDB": "npx drizzle-kit migrate",
     "generateDB": "npx drizzle-kit generate --name",
     "start": "node index.js",

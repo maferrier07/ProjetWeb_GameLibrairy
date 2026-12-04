@@ -11,7 +11,13 @@ const editors = [
 
 ];
 
-const games = [
+const games = [/*A checker par rapport au format de date
+    { editor : "Nintendo", releaseDate : Date("21/11/2001"), name : "Super Smash Bros Melee", PEGI : 3, mark : 18, imagePath : "public/image/ssbm_logo.png", tags : ["Combat", "Multijoueur"], description : "blablaNintendo", isPin : true},
+    { editor : "Rockstar", releaseDate : Date("19/11/2026"), name : "GTA VI", PEGI : 18, mark : 20, imagePath : "public/image/gta6_logo.png", tags : ["Action-Aventure"], description : "blablaRockstar", isPin : true},
+    { editor : "Activision", releaseDate : Date("23/10/2026"), name : "Call of Duty Modern Warfare 4", PEGI : 18, mark : 13, imagePath : "public/image/codmw4_logo.png", tags : ["Combat"], description : "blablaActivision", isPin : false},
+    { editor : "Mojang", releaseDate : Date("17/05/2011"), name : "Minecraft", PEGI : 3, mark : 17, imagePath : "public/image/minecraft_logo.png", tags : ["Aventure", "Multijoueur"], description : "blablaMojang", isPin : true},
+    { editor : "Epic Games", releaseDate : Date("25/08/2017"), name : "Fortnite", PEGI :16, mark : 14, imagePath : "public/image/fortnite_logo.png", tags : ["Battle Royal", "Multijoueur"], description : "blablaEpic", isPin : false}
+    */
     { editor : "Nintendo", releaseDate : "2001-11-21", name : "Super Smash Bros Melee", PEGI : 3, mark : 18, imagePath : "public/image/ssbm_logo.png", tags : ["Combat", "Multijoueur"], description : "blablaNintendo", isPin : true},
     { editor : "Rockstar", releaseDate : "2026-11-19", name : "GTA VI", PEGI : 18, mark : 20, imagePath : "public/image/gta6_logo.png", tags : ["Action-Aventure"], description : "blablaRockstar", isPin : true},
     { editor : "Activision", releaseDate : "2026-10-23", name : "Call of Duty Modern Warfare 4", PEGI : 18, mark : 13, imagePath : "public/image/codmw4_logo.png", tags : ["Combat"], description : "blablaActivision", isPin : false},
@@ -20,7 +26,7 @@ const games = [
 ];
 
 const tags = [
-    "Combat", "Multijoueur", "Action-Aventure", "Battle Royal", "Aventure"
+    "Fighting", "Multiplayer", "Action-Adventure", "Battle Royal", "Adventure"
 ];
 
 async function seedNationalities() {

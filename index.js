@@ -10,6 +10,8 @@ app.set("view engine", "hbs"); // On définit le moteur de template que Express 
 app.set("views", path.join(__dirname, "views")); // On définit le dossier des vues (dans lequel se trouvent les fichiers .hbs)
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
 
+
+const { features } = require("process");
 hbs.registerHelper('eq', function (a, b){
     return a === b;
 });
@@ -47,7 +49,7 @@ app.get("/games", async (req, res) => {
     const games = await db
         .select()
         .from(gamesTable)
-        .orderBy(gamesTable.name);;
+        .orderBy(gamesTable.name);
 
     res.render("games/librairy", { games });
 });
@@ -100,7 +102,8 @@ app.get("/games/:id", async (req, res) => {
     // Récupération des tags du jeu
     const tags = await db
         .select({
-            name: tagsTable.feature
+            tagID: tagsTable.id,
+            tagName: tagsTable.feature
         })
         .from(gameTags)
         .innerJoin(
@@ -109,19 +112,25 @@ app.get("/games/:id", async (req, res) => {
         )
         .where(eq(gameTags.gameID, game.id));
 
-    const tagNames = [];
-
-    for (const tag of tags) {
-        tagNames.push(tag.name);
-    }
     // Affichage de la page
     res.render("games/details", {
         game,
         editor: editor || "Éditeur inconnu",
-        tags: tagNames
+        tags: tags
     });
 
 });
+
+app.get("/editors", async (req, res) => {
+    // Récupération du jeu et de son éditeur
+    const editors = await db
+        .select()
+        .from(editorsTable)
+
+    // Affichage de la page
+    res.render("editors/editors", {editors});
+
+})
 
 app.get("/editors/:id", async (req, res) => {
     const editorID = Number(req.params.id);
@@ -145,13 +154,57 @@ app.get("/editors/:id", async (req, res) => {
     }
 
     const editor = result[0];
-
     const games = await db
-        .select()
-        .from(gamesTable)
-        .where(eq(gamesTable.editorID, editorID));
+    .select()
+    .from(gamesTable)
+    .where(eq(gamesTable.editorID, editorID));
 
+    // Affichage de la page
     res.render("editors/editor", { editor, games });
+});
+
+app.get("/tags", async (req, res) => {
+    // Récupération du jeu et de son éditeur
+    const tags = await db
+        .select()
+        .from(tagsTable)
+
+    // Affichage de la page
+    res.render("tags/tags", {tags});
+})
+
+app.get("/tags/:id", async (req, res) => {
+
+    const tagID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const result = await db
+        .select()
+        .from(tagsTable)
+        .where(eq(tagsTable.id, tagID));
+
+
+    if (result.length === 0) {
+        return res.status(404).send("Tag introuvable");
+    }
+
+    const tag = result[0];
+
+    const gamesWithTag = await db
+        .select({
+            id: gamesTable.id,
+            image: gamesTable.image,
+            name: gamesTable.name
+        })
+        .from(gameTags)
+        .innerJoin(
+            gamesTable,
+            eq(gamesTable.id, gameTags.gameID)
+        )
+        .where(eq(gameTags.tagID, tagID));
+
+    // Affichage de la page
+    res.render("tags/tag", {tag, gamesWithTag});
 });
 
 /////Modification/////
@@ -230,7 +283,6 @@ app.post("/modifyGame/:id", async(req, res)=> {
 
 
 //Interface de modification des editeurs
-const {nationality} = require("./db/schema");
 app.get("/modifyEditor/:id", async(req, res) => {
     const currentEditor = await db  
         .select()
@@ -257,6 +309,86 @@ app.post("/modifyEditor/:id", async (req,res) => {
 
     res.status(201).redirect("/");
 });
+
+app.get("/addgame", async (req,res) =>{
+    const Tags = await db
+        .select()
+        .from(tagsTable);
+    const Editors = await db
+        .select()
+        .from(editorsTable);
+    res.render("games/addgame.hbs", {Tags , Editors});
+})
+
+app.get("/addeditor", async (req,res) =>{
+    const Natio = await db
+        .select()
+        .from(nationality);
+    res.render("games/addeditor.hbs", {Natio});
+})
+
+app.get("/addtag", async (req,res) =>{
+    res.render("games/addtag.hbs");
+})
+
+app.post("/addingGame", async (req,res) =>{
+    const {
+        GName,
+        GDate,
+        GPegi,
+        GMark,
+        GDesc,
+        GEditor
+    } = req.body;
+    await db.insert(gamesTable).values({
+        editorID: GEditor,
+        releaseDate: GDate,
+        name: GName,
+        PEGI: GPegi,
+        mark: GMark,
+        description: GDesc
+    });
+    res.redirect("/");
+})
+
+app.post("/addingEditor", async (req,res) =>{
+    const {
+        EName,
+        EDate,
+        ENatio
+    } = req.body;
+    await db.insert(editorsTable).values({
+        birthDate: EDate,
+        name: EName,
+        nationality: ENatio
+    });
+    res.redirect("/");
+})
+
+app.post("/addingTag", async (req,res) =>{
+    const {
+        TFeature
+    } = req.body;
+    await db.insert(tagsTable).values({
+        feature: TFeature
+    });
+    res.redirect("/");
+})
+
+app.get("/delete/game/:id", async (req,res) =>{
+    await db.delete(gamesTable).where(eq(gamesTable.id, req.params.id));
+    res.redirect("/");
+})
+
+app.get("/delete/tag/:id", async (req,res) =>{
+    await db.delete(gamesTable).where(eq(tagsTable.id, req.params.id));
+    res.redirect("/");
+})
+
+app.get("/delete/editor/:id", async (req,res) =>{
+    await db.delete(gamesTable).where(eq(editorsTable.id, req.params.id));
+    res.redirect("/");
+})
 
 app.listen(PORT, () => {
     console.log(`Server is running on port : ${PORT}`);
