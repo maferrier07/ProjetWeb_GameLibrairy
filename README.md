@@ -95,6 +95,6 @@ N1 - Une navigation principale présente sur toutes les pages : http://localhost
 
 N2 - Tous les élements sont cliquables : http://localhost:8080/games
 
-N3 - Tous les listes sont triées par un ordre alphabétique ou autre : 
+N3 - Tous les listes sont triées par un ordre alphabétique ou autre : http://localhost:8080/games
 
 N4 - Aucune erreur ne provoque une page blanche : 
