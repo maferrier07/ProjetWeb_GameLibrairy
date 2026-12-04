@@ -145,7 +145,6 @@ app.get("/editors/:id", async (req, res) => {
 
 /////Modification/////
 //Affichage des modifications
-const {tagsTable} = require("./db/schema");
 app.get("/modify", async (req, res) => {
     const allTag = await db
         .select()
