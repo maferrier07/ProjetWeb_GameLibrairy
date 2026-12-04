@@ -410,11 +410,13 @@ app.post("/addingTag", async (req,res) =>{
 })
 
 app.get("/delete/game/:id", async (req,res) =>{
+    await db.delete(gameTags).where(eq(gameTags.gameID, req.params.id));
     await db.delete(gamesTable).where(eq(gamesTable.id, req.params.id));
     res.redirect("/");
 })
 
 app.get("/delete/tag/:id", async (req,res) =>{
+    await db.delete(gameTags).where(eq(gameTags.tagID, req.params.id));
     await db.delete(tagsTable).where(eq(tagsTable.id, req.params.id));
     res.redirect("/");
 })
