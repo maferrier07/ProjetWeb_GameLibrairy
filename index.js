@@ -434,7 +434,7 @@ app.use((err, req, res, next) => {
 });
 
 app.use((req, res) => {
-    res.status(404).send("Ressource Not Found");
+    res.status(404).render("error/error", {error : "404 : Ressource Not Found"});
 });
 
 
