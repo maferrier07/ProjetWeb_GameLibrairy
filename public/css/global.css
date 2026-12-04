@@ -666,12 +666,15 @@ svg.isPin {
 
 
 /*Modification des tags*/
-.tagModification{
+.tagModification, .addTitle{
     font-family: 'Montserrat', sans-serif;
     margin: auto;
+    margin-bottom: 30px;
 }
 
 .modifyForm, .addForm{
+    margin: auto;
+    margin-top: 0px;
     padding: 25px 70px;
     text-align: center;
     background: rgba(23, 29, 37, 0.308);
@@ -726,32 +729,9 @@ svg.isPin {
     margin: auto;
 }
 
-.modifyGameForm{
-    margin: 12px;
-    padding: 15px;
-    text-align: center;
-    background: rgba(23, 29, 37, 0.308);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    display: flex;
-    flex-direction: column;
-}
-
-#modifyGameForm label{
-    font-family: 'Montserrat', sans-serif;
-}
-
-
 /*Modification des editeurs*/
 .editorModification{
     font-family: 'Montserrat', sans-serif;
-    margin:auto;
-}
-
-.modifyForm{
     margin:auto;
 }
 
