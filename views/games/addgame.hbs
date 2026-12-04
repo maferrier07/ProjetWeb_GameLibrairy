@@ -9,13 +9,13 @@
     <input type="text" name="GName"> <br>
 
     <label for="">Date de sortie</label>
-    <input type="date" name="" name="GDate"> <br>
+    <input type="date" name="GDate"> <br>
 
     <label for="">Pegi</label>
     <input type="text" id="GPegi" name="GPegi"> <br>
 
     <label for="">Note</label>
-    <input type="text" name="GMark"> <br>
+    <input type="number" name="GMark" min="0" max="20"> <br>
     
     <label for="">Description</label>
     <input type="text" name="GDesc"> <br>
@@ -32,7 +32,7 @@
     <select name="GTag">
         <option value="">-------------</option>
         {{#each Tags}}
-            <option value={{this.id}}>{{this.name}}</option>
+            <option value={{this.id}}>{{this.feature}}</option>
         {{/each}}
     </select><br> </b>
     <input type="submit">
