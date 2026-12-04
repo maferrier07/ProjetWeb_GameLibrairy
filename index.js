@@ -433,13 +433,8 @@ app.use((err, req, res, next) => {
     res.status(500).render("error/error", {error: "500 : Something gone wrong !"});
 });
 
-<<<<<<< HEAD
 app.use((req, res) => {
     res.status(404).send("Ressource Not Found");
-=======
-app.use((err, req, res, next) => {
-    res.status(404).render("error/error", {error : "404 : Ressource Not Found"});
->>>>>>> 6b38a2104606ce712b5b057109d8b81fa72155e7
 });
 
 
