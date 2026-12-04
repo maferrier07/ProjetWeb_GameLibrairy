@@ -1,0 +1,16 @@
+.HeadText{
+    text-align: center;
+}
+
+.Forme{
+    display: flex;
+    justify-content: center;
+    border: solid white;
+    border-radius: 10px;
+    width: 30%;
+    margin-left: 35%;
+}
+
+.InForme{
+    margin: 10px;
+}
