@@ -409,6 +409,7 @@ svg.isPin {
 
 .gameDetails a{
     color: #FFF;
+    text-decoration: underline;
 }
 
 .gameDetails a:hover{
@@ -437,6 +438,51 @@ svg.isPin {
     font-family: 'Montserrat', sans-serif;
     font-size: 45px;
     margin: 25px 0 15px;
+}
+
+
+.editorHeader {
+    margin: 30px 0;
+    padding: 30px;
+    background-color: rgb(31, 49, 72);
+    border-radius: 20px;
+}
+
+.editorInformations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    font-family: 'Google Sans', sans-serif;
+}
+
+.editorInformations p {
+    font-size: 18px;
+}
+
+.editorInformations span {
+    display: block;
+    color: rgb(26, 159, 255);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.editorGamesTitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    margin-top: 30px;
+}
+
+.editorPage .gamesList {
+    justify-items: center;
+}
+
+.editorEmpty {
+    font-family: 'Google Sans', sans-serif;
+    color: #d0d8e0;
+    margin-top: 25px;
+}
+
+/*GAME LIBRARY*/
 .gamesLibrairyBody {
     display: flex;
     flex-direction: column;
