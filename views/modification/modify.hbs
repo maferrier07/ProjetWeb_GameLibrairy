@@ -1,0 +1,39 @@
+<h1 class="title">MODIFICATION</h1>
+
+<div class="allModificationList">
+    <div class="tagList"> 
+        <h2 class="modifyTitle">Tags</h2>
+        <ul class="modifyList">
+            {{#each allTag}}
+            <li>
+                {{feature}}
+                <a class="modifyEdit" href="modifyTag/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+
+    <div class="gameList">
+        <h2 class="modifyTitle">Jeux</h2>
+        <ul class="modifyList">
+            {{#each allGame}}
+            <li>
+                {{name}}
+                <a class="modifyEdit" href="modifyGame/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+
+    <div class="editorList">
+        <h2 class="modifyTitle">Editeurs</h2>
+        <ul class="modifyList">
+            {{#each allEditor}}
+            <li>
+                {{name}}
+                <a class="modifyEdit" href="modifyEditor/{{id}}">Modifier</a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+</div>

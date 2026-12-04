@@ -10,7 +10,7 @@ app.set("view engine", "hbs"); // On définit le moteur de template que Express 
 app.set("views", path.join(__dirname, "views")); // On définit le dossier des vues (dans lequel se trouvent les fichiers .hbs)
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
 
-const { eq } = require("drizzle-orm");
+/*const { eq } = require("drizzle-orm");
 
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true}));
@@ -20,8 +20,24 @@ const { gamesTable } = require("./db/schema");
 const { nationality } = require("./db/schema");
 const { tagsTable } = require("./db/schema");
 const { editorsTable } = require("./db/schema");
-const { desc } = require("drizzle-orm");
+const { desc } = require("drizzle-orm");*/
 const { features } = require("process");
+hbs.registerHelper('eq', function (a, b){
+    return a === b;
+});
+hbs.registerHelper('formatDate', function(date) {
+    if(!date)
+        return '';
+    return new Date(date).toISOString().split('T')[0];
+});
+
+app.use(express.static("public"));
+app.use(express.urlencoded({extended: true})); //Utile pour recuperer les valeurs des posts
+
+const db = require("./db");
+const {gamesTable, editorsTable, tagsTable, gameTags, nationality} = require("./db/schema");
+const { desc, eq } = require("drizzle-orm");
+const { countries } = require("./utils");
 
 app.get("/", async (req, res) => {
     const FiveBestRateGame = await db
@@ -29,7 +45,228 @@ app.get("/", async (req, res) => {
         .from(gamesTable)
         .orderBy(desc(gamesTable.mark))
         .limit(5);
-    res.render("index", { FiveBestRateGame });
+
+    const PinGame = await db
+        .select()
+        .from(gamesTable)
+        .where(eq(gamesTable.isPin, true))
+        .orderBy(gamesTable.name);
+
+    res.render("index", { FiveBestRateGame, PinGame });
+});
+
+app.get("/games", async (req, res) => {
+    const games = await db
+        .select()
+        .from(gamesTable)
+        .orderBy(gamesTable.name);;
+
+    res.render("games/librairy", { games });
+});
+
+app.post("/games/:id/pin", async (req, res) => {
+    const id = Number(req.params.id);
+
+    const [game] = await db
+        .select()
+        .from(gamesTable)
+        .where(eq(gamesTable.id, id));
+
+    if (!game) {
+        return res.status(404).json({ error: "Jeu introuvable" });
+    }
+
+    const isPin = !game.isPin;
+
+    await db
+        .update(gamesTable)
+        .set({ isPin })
+        .where(eq(gamesTable.id, id));
+
+    res.json({ isPin });
+});
+
+app.get("/games/:id", async (req, res) => {
+
+    const gameID = Number(req.params.id);
+
+    const result = await db
+        .select({
+            game: gamesTable,
+            editor: editorsTable.name
+        })
+        .from(gamesTable)
+        .leftJoin(
+            editorsTable,
+            eq(gamesTable.editorID, editorsTable.id)
+        )
+        .where(eq(gamesTable.id, gameID));
+
+    if (result.length === 0) {
+        return res.status(404).send("Jeu introuvable");
+    }
+
+    const game = result[0].game;
+    const editor = result[0].editor;
+
+    // Récupération des tags du jeu
+    const tags = await db
+        .select({
+            name: tagsTable.feature
+        })
+        .from(gameTags)
+        .innerJoin(
+            tagsTable,
+            eq(gameTags.tagID, tagsTable.id)
+        )
+        .where(eq(gameTags.gameID, game.id));
+
+    const tagNames = [];
+
+    for (const tag of tags) {
+        tagNames.push(tag.name);
+    }
+    // Affichage de la page
+    res.render("games/details", {
+        game,
+        editor: editor || "Éditeur inconnu",
+        tags: tagNames
+    });
+
+});
+
+app.get("/editors/:id", async (req, res) => {
+    const editorID = Number(req.params.id);
+
+    const result = await db
+        .select({
+            id: editorsTable.id,
+            name: editorsTable.name,
+            birthDate: editorsTable.birthDate,
+            nationality: nationality.country
+        })
+        .from(editorsTable)
+        .leftJoin(
+            nationality,
+            eq(editorsTable.nationality, nationality.id)
+        )
+        .where(eq(editorsTable.id, editorID));
+
+    if (result.length === 0) {
+        return res.status(404).send("Éditeur introuvable");
+    }
+
+    const editor = result[0];
+
+    const games = await db
+        .select()
+        .from(gamesTable)
+        .where(eq(gamesTable.editorID, editorID));
+
+    res.render("editors/editor", { editor, games });
+});
+
+/////Modification/////
+//Affichage des modifications
+app.get("/modify", async (req, res) => {
+    const allTag = await db
+        .select()
+        .from(tagsTable);
+
+    const allGame = await db
+        .select()
+        .from(gamesTable);
+
+    const allEditor = await db
+        .select()
+        .from(editorsTable);
+
+    res.render("modification/modify", {allTag, allGame, allEditor});
+});
+
+
+//Interface de modification des tags
+app.get("/modifyTag/:id", async(req, res) => {
+    const currentFeature = await db
+        .select({feature: tagsTable.feature})
+        .from(tagsTable)
+        .where(eq(tagsTable.id, req.params.id));
+    res.render("modification/tagModification", {currentFeature});
+});
+//Modification des tags dans la base et redirection
+app.post("/modifyTag/:id", async(req, res) => {
+    const modify = await db 
+        .update(tagsTable)
+        .set({feature: req.body.feature})
+        .where(eq(tagsTable.id, req.params.id));
+    res.status(201).redirect('/');
+});
+
+
+//Interface de modification des jeux
+app.get("/modifyGame/:id", async (req,res) => {
+    const currentGame = await db 
+        .select({name: gamesTable.name,
+            editorID: gamesTable.editorID,
+            releaseDate: gamesTable.releaseDate,
+            PEGI: gamesTable.PEGI,
+            mark: gamesTable.mark,
+            description: gamesTable.description
+        })
+        .from(gamesTable)
+        .where(eq(gamesTable.id, req.params.id));
+
+    const allEditor = await db
+        .select()
+        .from(editorsTable);
+
+    res.render("modification/gameModification", {currentGame, allEditor});
+});
+
+//Modification des jeux dans la base
+app.post("/modifyGame/:id", async(req, res)=> {
+    const modify = await db 
+        .update(gamesTable)
+        .set({releaseDate: req.body.releaseDate,
+            editorID: req.body.editor,
+            name: req.body.name,
+            PEGI: req.body.pegi,
+            mark: req.body.mark,
+            description: req.body.description
+        })
+        .where(eq(gamesTable.id, req.params.id));
+
+    res.status(201).redirect("/");
+});
+
+
+
+//Interface de modification des editeurs
+app.get("/modifyEditor/:id", async(req, res) => {
+    const currentEditor = await db  
+        .select()
+        .from(editorsTable)
+        .where(eq(editorsTable.id, req.params.id));
+
+    const allNationality = await db
+        .select()
+        .from(nationality);
+        
+
+    res.render("modification/editorModification", {currentEditor, allNationality});
+});
+
+//Modification des editeurs dans la base
+app.post("/modifyEditor/:id", async (req,res) => {
+    const modify = await db
+        .update(editorsTable)
+        .set({name: req.body.name,
+            birthDate: req.body.birthdate,
+            nationality: req.body.nationality
+        })
+        .where(eq(editorsTable.id, req.params.id));
+
+    res.status(201).redirect("/");
 });
 
 app.get("/addgame", async (req,res) =>{
