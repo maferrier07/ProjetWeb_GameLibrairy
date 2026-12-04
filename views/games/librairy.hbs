@@ -1,10 +1,12 @@
 <div class="librairy">
     <div class="sideBarsLibrairy">
         <div class="sideBarsContent">
+            <!-- C'est une barre de recherche mais c'est pas dans le barème donc j'enlève
             <form class="searchLibrairyForm">
                 <input type="text" class="searchLibrairyGameTextInput" placeholder="Rechercher par nom"/>
                 <button class="searchMenuButton"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px" fill="#B7B7B7"><path d="M16.67,30V27.22h6.67V30H16.67ZM10,21.39V18.61H30v2.78H10ZM5,12.78V10H35v2.78H5Z"/></svg></button>
             </form>
+            -->
             {{#each games}}
                 <a href="/games/{{this.id}}" class="sideBarsGameLink">
                     <img src="{{this.image}}" alt="{{this.name}}" width="20" height="20"/>
