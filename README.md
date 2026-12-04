@@ -68,7 +68,7 @@ F3 - Page de détail avec ses informations liées à l'entité A : http://localh
 
 F4 - Modification de tous les champs de l'entité A : http://localhost:8080/modifyGame/1
 
-F5 - Suppression de l'entité A : http://localhost:8080/delete/editor/1
+F5 - Suppression de l'entité A : http://localhost:8080/delete/game/1
 
 F6 - Création de l'entité B : http://localhost:8080/addeditor
 
