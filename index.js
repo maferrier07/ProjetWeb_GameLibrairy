@@ -27,7 +27,7 @@ app.use(express.urlencoded({extended: true})); //Utile pour recuperer les valeur
 const db = require("./db");
 const {gamesTable, editorsTable, tagsTable, gameTags, nationality} = require("./db/schema");
 const { desc, eq } = require("drizzle-orm");
-const { countries } = require("./utils");
+const { countries, ImgToUrl } = require("./utils");
 
 app.get("/", async (req, res) => {
     const FiveBestRateGame = await db
@@ -380,7 +380,8 @@ app.post("/addingGame", async (req,res) =>{
         name: GName,
         PEGI: GPegi,
         mark: GMark,
-        description: GDesc
+        description: GDesc,
+        image: await ImgToUrl("public/image/base_img.png") 
     });
     res.redirect("/");
 })
