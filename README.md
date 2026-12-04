@@ -18,7 +18,12 @@ Langage, framework, base de données et principales librairies :
 
 ## Prérequis
 
-Ce qu'il faut installer sur la machine, avec les versions (ex : Node.js 22, Python 3.12, Docker…).
+- Node.js v26
+- Python 3.12
+- Docker
+- Express 5.3.0
+- Sqlite 3.54.1
+- Drizzle
 
 ## Lancement
 
