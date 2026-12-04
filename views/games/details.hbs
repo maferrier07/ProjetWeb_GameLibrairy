@@ -32,7 +32,11 @@
 
                 <p>
                     <span>Editor</span>
-                    <a href="/editors/{{game.editorID}}">{{editor}}</a>
+                    {{#if game.editorID}}
+                        <a href="/editors/{{game.editorID}}">{{editor}}</a>
+                    {{else}}
+                        Editor is not defined
+                    {{/if}}
                 </p>
 
                 <p>

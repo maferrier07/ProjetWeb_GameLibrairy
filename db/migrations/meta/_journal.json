@@ -57,6 +57,13 @@
       "when": 1795466735052,
       "tag": "0007_addPinParam",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796416919694,
+      "tag": "0008_setEditorToBeNull",
+      "breakpoints": true
     }
   ]
 }

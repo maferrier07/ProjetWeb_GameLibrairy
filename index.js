@@ -423,6 +423,7 @@ app.get("/delete/tag/:id", async (req,res) =>{
 })
 
 app.get("/delete/editor/:id", async (req,res) =>{
+    await db.update(gamesTable).set({editorID : null}).where(eq(gamesTable.editorID, req.params.id))
     await db.delete(editorsTable).where(eq(editorsTable.id, req.params.id));
     res.redirect("/");
 })

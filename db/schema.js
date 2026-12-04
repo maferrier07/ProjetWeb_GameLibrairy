@@ -6,7 +6,7 @@ const { sqliteTable, integer, text } = require("drizzle-orm/sqlite-core");
 
 const gamesTable = sqliteTable("games", {
     id : integer("ID").primaryKey({autoIncrement:true}),
-    editorID : integer("IDeditor").notNull().references(() => editorsTable.id),
+    editorID : integer("IDeditor").references(() => editorsTable.id),
     releaseDate : date("releaseDate"),
     name : char("gameName"), 
     PEGI : integer("PEGI"),
