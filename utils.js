@@ -85,4 +85,4 @@ function getEditorID(listEditor, editor) {
     return 0;
 }
 
-module.exports = { countries, ImgToUrl, GetNationalityID, GetTagsID, getEditorID };
+module.exports = { countries, ImgStorage, GetNationalityID, GetTagsID, getEditorID };
