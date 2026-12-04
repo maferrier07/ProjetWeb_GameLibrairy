@@ -25,7 +25,7 @@ Ce qu'il faut installer sur la machine, avec les versions (ex : Node.js 22, Pyth
 Les commandes exactes, dans l'ordre, à exécuter depuis un clone vierge du dépôt :
 
 ```bash
-git clone [<url-du-depot>](https://github.com/maferrier07/ProjetWeb_GameLibrairy.git)
+git clone https://github.com/maferrier07/ProjetWeb_GameLibrairy.git
 cd ./ProjetWeb_GameLibrairy
 # installation des dépendances
 npm run initProject
@@ -38,7 +38,7 @@ URL de l'application une fois lancée : http://localhost:XXXX
 
 ## Comptes de test
 
-(Si votre application a une connexion) identifiants à utiliser pour tester la connexion.
+L'application ne contient aucune interface de connexion et aucun compte. 
 
 ## Correspondance avec le sujet
 
