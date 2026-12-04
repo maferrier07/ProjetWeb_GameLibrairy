@@ -26,7 +26,7 @@ const games = [/*A checker par rapport au format de date
 ];
 
 const tags = [
-    "Combat", "Multijoueur", "Action-Aventure", "Battle Royal", "Aventure"
+    "Fighting", "Multiplayer", "Action-Adventure", "Battle Royal", "Adventure"
 ];
 
 async function seedNationalities() {

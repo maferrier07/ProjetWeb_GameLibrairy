@@ -1,6 +1,6 @@
 <main class="gamePage">
 
-    <a href="/" class="gameBack">← Retour au menu principal</a>
+    <a href="/" class="gameBack">← Back to Main Menu</a>
 
     <h1 class="gameDetailsTitle">{{game.name}}</h1>
 
@@ -31,12 +31,12 @@
             <div class="gameDetails">
 
                 <p>
-                    <span>Éditeur</span>
+                    <span>Editor</span>
                     <a href="/editors/{{game.editorID}}">{{editor}}</a>
                 </p>
 
                 <p>
-                    <span>Date de sortie</span>
+                    <span>Release Date</span>
                     {{formatDate game.releaseDate}}
                 </p>
 
@@ -46,7 +46,7 @@
                 </p>
 
                 <p>
-                    <span>Note</span>
+                    <span>Mark</span>
                     {{game.mark}} / 20
                 </p>
 

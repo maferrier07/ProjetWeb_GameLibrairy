@@ -1,4 +1,4 @@
-<h1 class="gameModification">Modification de {{currentGame.[0].name}}</h1>
+<h1 class="gameModification">Modification of {{currentGame.[0].name}}</h1>
 
 <div class="modifyGameForm">
     <form id="modifyGameForm" method="post">
@@ -13,7 +13,7 @@
         <label for="description">Description : </label>
             <input type="text" id="description" name="description" value="{{currentGame.[0].description}}"><br>
         <!--Liste des editeurs-->
-        <label for="editor">Editeur : </label>
+        <label for="editor">Editor : </label>
         <select name="editor" id="editor">
             {{#each allEditor}}
             <!-- ../ permet de retourner a la racine-->
