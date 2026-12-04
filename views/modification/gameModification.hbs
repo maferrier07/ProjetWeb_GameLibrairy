@@ -25,6 +25,23 @@
             {{/each}}
         </select><br>
 
+        <!--Liste des tags-->
+        <label for="tag">Tags : </label>
+        {{#each relationTag}}
+        {{#if (eq ../currentGame.[0].gameID gameID)}}
+        <select name="tag" id="tag">
+            {{#each ../allTag}}
+                {{#if (eq ../tagID id)}}
+                <option value={{id}} selected>{{feature}}</option>
+                {{else}}
+                <option value={{id}}>{{feature}}</option>
+                {{/if}}
+            {{/each}}
+        </select>
+        {{/if}}
+        {{/each}}
+        <br>
+
         <input class="modifyEdit" type="submit" value="Modifier">
     </form>
 </div>
