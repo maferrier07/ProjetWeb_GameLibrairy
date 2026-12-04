@@ -230,7 +230,6 @@ app.post("/modifyGame/:id", async(req, res)=> {
 
 
 //Interface de modification des editeurs
-const {nationality} = require("./db/schema");
 app.get("/modifyEditor/:id", async(req, res) => {
     const currentEditor = await db  
         .select()
