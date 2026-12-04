@@ -358,11 +358,11 @@ app.get("/addeditor", async (req,res) =>{
     const Natio = await db
         .select()
         .from(nationality);
-    res.render("games/addeditor.hbs", {Natio});
+    res.render("editors/addeditor.hbs", {Natio});
 })
 
 app.get("/addtag", async (req,res) =>{
-    res.render("games/addtag.hbs");
+    res.render("tags/addtag.hbs");
 })
 
 app.post("/addingGame", async (req,res) =>{
@@ -425,6 +425,8 @@ app.get("/delete/editor/:id", async (req,res) =>{
     await db.delete(editorsTable).where(eq(editorsTable.id, req.params.id));
     res.redirect("/");
 })
+
+
 
 app.listen(PORT, () => {
     console.log(`Server is running on port : ${PORT}`);

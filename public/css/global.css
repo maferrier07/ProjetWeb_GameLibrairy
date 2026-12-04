@@ -603,10 +603,16 @@ svg.isPin {
 
 .tagList, .gameList, .editorList{
     width : 100%;
+    padding-top: 15px;
     text-align: center;
-    border-style: solid;
-    border-radius: 30px;
-    border-width: 2px;
+    background: rgba(23, 29, 37, 0.308);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
 }
 
 .modifyTitle{
@@ -614,7 +620,7 @@ svg.isPin {
 }
 
 .modifyList{
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Montserrat', sans-serif;;
     list-style-type: none;
     line-height: 40px;
     text-align: left;
@@ -628,38 +634,94 @@ svg.isPin {
 }
 
 .modifyEdit{
-    border: solid;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    padding: 0 10px;
-    line-height: 30px;
+    grid-column: 3;
+    display: block;
+    width : fit-content;
+    height: fit-content;
+    padding: 0px 18px;
+    margin: 3px 0px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #2b8fd6, #1f6fb0);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+
+    cursor: pointer;
+
     transition: border-color 0.4s ease-in-out,
         background-color 0.4s ease-in-out,
-        border-radius 0.4s ease-in-out,
-        color 0.4s ease-in-out;
+        border-radius 0.4s ease-in-out;
 }
 
 .modifyEdit:hover{
     border-color: rgb(9, 197, 175);
-    background-color: rgb(17, 0, 54);
-    border-radius: 15px;
-    color:white;
+    background: linear-gradient(-135deg, #2b8fd6, #1f6fb0);
+    border-radius: 14px;
 }
 
 
 /*Modification des tags*/
-.tagModification{
+.tagModification, .addTitle{
     font-family: 'Montserrat', sans-serif;
     margin: auto;
+    margin-bottom: 30px;
 }
 
-.modifyForm{
+.modifyForm, .addForm{
     margin: auto;
+    margin-top: 0px;
+    padding: 25px 70px;
+    text-align: center;
+    background: rgba(23, 29, 37, 0.308);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.modifyForm label{
+.modifyForm input:not([type="submit"]), .modifyForm select, .addForm input:not([type="submit"]), .addForm select{
+    padding: 4px 4px 4px 4px;
+    font-size: 15px;
+    margin: 8px;
+    border: none;
+    background-color: #FFF;
+    border-radius: 4px;
+}
+
+.modifyForm label, .addForm label{
     font-family: 'Montserrat', sans-serif;
+    margin-right: 10px;
 }
 
+.modifySubmit, .addSubmit {
+    padding: 2px 24px;
+    margin: 5px 1px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #2b8fd6, #1f6fb0);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: border-color 0.4s ease-in-out,
+        background-color 0.4s ease-in-out,
+        border-radius 0.4s ease-in-out;
+}
 
 /*Modification des jeux*/
 .gameModification{
@@ -667,22 +729,9 @@ svg.isPin {
     margin: auto;
 }
 
-.modifyGameForm{
-    margin:auto;
-}
-
-#modifyGameForm label{
-    font-family: 'Montserrat', sans-serif;
-}
-
-
 /*Modification des editeurs*/
 .editorModification{
     font-family: 'Montserrat', sans-serif;
-    margin:auto;
-}
-
-.modifyForm{
     margin:auto;
 }
 

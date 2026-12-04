@@ -38,7 +38,7 @@ npm run testDB
 npm start
 ```
 
-URL de l'application une fois lancée : http://localhost:XXXX
+URL de l'application une fois lancée : http://localhost:8080
 
 ## Comptes de test
 
