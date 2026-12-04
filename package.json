@@ -15,7 +15,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "initProject": "npm init -y && npm install && cp .env.example .env",
+    "initProject": "npm init -y && npm install && node -e \"const fs = require('fs'); if (!fs.existsSync('.env')) fs.copyFileSync('.env.example', '.env');\"",
     "initDB": "npx drizzle-kit migrate",
     "generateDB": "npx drizzle-kit generate --name",
     "start": "node index.js",

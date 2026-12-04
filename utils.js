@@ -51,7 +51,7 @@ const MIME_TYPES = {
     ".webp": "image/webp",
 };
 
-async function ImgStorage(upload, imagePath) {
+async function ImgToUrl(imagePath) {
     const fullPath = path.join(__dirname, imagePath);
     const buffer = await fs.readFile(fullPath);
     const mime = MIME_TYPES[path.extname(fullPath).toLowerCase()] || "application/octet-stream";
@@ -85,4 +85,4 @@ function getEditorID(listEditor, editor) {
     return 0;
 }
 
-module.exports = { countries, ImgStorage, GetNationalityID, GetTagsID, getEditorID };
+module.exports = { countries, ImgToUrl, GetNationalityID, GetTagsID, getEditorID };
