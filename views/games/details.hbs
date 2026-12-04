@@ -1,0 +1,59 @@
+<main class="gamePage">
+
+    <a href="/" class="gameBack">← Retour à la bibliothèque</a>
+
+    <h1 class="gameDetailsTitle">{{game.name}}</h1>
+
+    {{#if tags.length}}
+        <div class="allGameTags">
+            {{#each tags}}
+                <span class="gameTag">{{this}}</span>
+            {{/each}}
+        </div>
+    {{/if}}
+
+    <div class="gameContent">
+
+        <img class="gameImage" src="{{game.image}}" alt="{{game.name}}"/>
+
+        <div class="gameInfos">
+
+            <h2>Description</h2>
+
+            <p class="gameDescription">
+                {{game.description}}
+            </p>
+            
+            <hr>
+            
+            <h2>Informations</h2>
+            
+            <div class="gameDetails">
+
+                <p>
+                    <span>Éditeur</span>
+                    <a href="/editors/{{game.editorID}}">{{editor}}</a>
+                </p>
+
+                <p>
+                    <span>Date de sortie</span>
+                    {{game.releaseDate}}
+                </p>
+
+                <p>
+                    <span>Classification</span>
+                    PEGI {{game.PEGI}}
+                </p>
+
+                <p>
+                    <span>Note</span>
+                    {{game.mark}} / 20
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>

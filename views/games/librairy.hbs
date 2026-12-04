@@ -1,0 +1,43 @@
+<div class="librairy">
+    <div class="sideBarsLibrairy">
+        <div class="sideBarsContent">
+            <!-- C'est une barre de recherche mais c'est pas dans le barème donc j'enlève
+            <form class="searchLibrairyForm">
+                <input type="text" class="searchLibrairyGameTextInput" placeholder="Rechercher par nom"/>
+                <button class="searchMenuButton"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px" fill="#B7B7B7"><path d="M16.67,30V27.22h6.67V30H16.67ZM10,21.39V18.61H30v2.78H10ZM5,12.78V10H35v2.78H5Z"/></svg></button>
+            </form>
+            -->
+            {{#each games}}
+                <a href="/games/{{this.id}}" class="sideBarsGameLink">
+                    <img src="{{this.image}}" alt="{{this.name}}" width="20" height="20"/>
+                    <h2 class="GameTitleSideBars">{{this.name}}</h2>
+                </a>
+            {{/each}}
+        </div>
+    </div>
+
+    <div class="gamesLibrairyBody">
+        <h1 class="title">GAMES</h1>
+        <br>
+        <div class="gamesList">
+            {{#each games}}
+                <div class="gameCard">
+                    {{#if this.isPin}}
+                        <a href="#" class="pin" data-id="{{this.id}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" height="40px" width="40px" class="isPin"><path d="M26.5,7.78V20.89l3.08,2.83q0.22,0.22 0.32,0.48T30,24.74v0.8q0,0.59-0.4,0.98t-0.99,0.4H21.39v9.81q0,0.59-0.4,0.99T20,38.11t-0.99-0.4t-0.4-0.99V26.92H11.39q-0.59,0-0.99-0.4T10,25.53v-0.8q0-0.28 0.1-0.53t0.32-0.48l2.92-2.83V7.78H12.78q-0.59,0-0.99-0.4t-0.4-0.99t0.4-0.99T12.78,5H27.06q0.59,0 0.99,0.4t0.4,0.99t-0.4,0.99t-0.99,0.4H26.5Z"/></svg></a>
+                    {{else}}
+                        <a href="#" class="pin" data-id="{{this.id}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" height="40px" width="40px"><path d="M26.5,7.78V20.89l3.08,2.83q0.22,0.22 0.32,0.48T30,24.74v0.8q0,0.59-0.4,0.98t-0.99,0.4H21.39v9.81q0,0.59-0.4,0.99T20,38.11t-0.99-0.4t-0.4-0.99V26.92H11.39q-0.59,0-0.99-0.4T10,25.53v-0.8q0-0.28 0.1-0.53t0.32-0.48l2.92-2.83V7.78H12.78q-0.59,0-0.99-0.4t-0.4-0.99t0.4-0.99T12.78,5H27.06q0.59,0 0.99,0.4t0.4,0.99t-0.4,0.99t-0.99,0.4H26.5Z"/></svg></a>
+                    {{/if}}
+                    <a href="/games/{{this.id}}">
+                        <div class="GameInfo">
+                            <img class="gamesImg" src="{{this.image}}" alt="{{this.name}}" width="250" height="250"/>
+                            <h2 class="GameTitle">{{this.name}}</h2>
+                        </div>
+                    </a>
+                </div>
+                
+            {{/each}}
+        </div>
+    </div>
+</div>
+
+<script src="/js/pin.js"></script>

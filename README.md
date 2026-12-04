@@ -38,7 +38,7 @@ URL de l'application une fois lancée : http://localhost:XXXX
 
 ## Comptes de test
 
-(Si votre application a une connexion) identifiants à utiliser pour tester.
+(Si votre application a une connexion) identifiants à utiliser pour tester la connexion.
 
 ## Correspondance avec le sujet
 
