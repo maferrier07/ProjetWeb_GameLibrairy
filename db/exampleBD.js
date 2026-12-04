@@ -5,18 +5,24 @@ const { countries, ImgToUrl, GetNationalityID, GetTagsID, getEditorID } = requir
 const editors = [
     { birthDate : "1889", name : "Nintendo", nationality : GetNationalityID("Japan") },
     { birthDate : "1998", name : "Rockstar", nationality : GetNationalityID("United States") },
-    { birthdate : "1979", name : "Activision", nationality : GetNationalityID("United States") },
-    { birthdate : "2009", name : "Mojang", nationality : GetNationalityID("Sweden") },
-    { birthdate : "1991", name : "Epic Games", nationality : GetNationalityID("United States") }
+    { birthDate : "1979", name : "Activision", nationality : GetNationalityID("United States") },
+    { birthDate : "2009", name : "Mojang", nationality : GetNationalityID("Sweden") },
+    { birthDate : "1991", name : "Epic Games", nationality : GetNationalityID("United States") }
 
 ];
 
-const games = [
+const games = [/*A checker par rapport au format de date
     { editor : "Nintendo", releaseDate : Date("21/11/2001"), name : "Super Smash Bros Melee", PEGI : 3, mark : 18, imagePath : "public/image/ssbm_logo.png", tags : ["Combat", "Multijoueur"], description : "blablaNintendo", isPin : true},
     { editor : "Rockstar", releaseDate : Date("19/11/2026"), name : "GTA VI", PEGI : 18, mark : 20, imagePath : "public/image/gta6_logo.png", tags : ["Action-Aventure"], description : "blablaRockstar", isPin : true},
     { editor : "Activision", releaseDate : Date("23/10/2026"), name : "Call of Duty Modern Warfare 4", PEGI : 18, mark : 13, imagePath : "public/image/codmw4_logo.png", tags : ["Combat"], description : "blablaActivision", isPin : false},
     { editor : "Mojang", releaseDate : Date("17/05/2011"), name : "Minecraft", PEGI : 3, mark : 17, imagePath : "public/image/minecraft_logo.png", tags : ["Aventure", "Multijoueur"], description : "blablaMojang", isPin : true},
     { editor : "Epic Games", releaseDate : Date("25/08/2017"), name : "Fortnite", PEGI :16, mark : 14, imagePath : "public/image/fortnite_logo.png", tags : ["Battle Royal", "Multijoueur"], description : "blablaEpic", isPin : false}
+    */
+    { editor : "Nintendo", releaseDate : "2001-11-21", name : "Super Smash Bros Melee", PEGI : 3, mark : 18, imagePath : "public/image/ssbm_logo.png", tags : ["Combat", "Multijoueur"], description : "blablaNintendo", isPin : true},
+    { editor : "Rockstar", releaseDate : "2026-11-19", name : "GTA VI", PEGI : 18, mark : 20, imagePath : "public/image/gta6_logo.png", tags : ["Action-Aventure"], description : "blablaRockstar", isPin : true},
+    { editor : "Activision", releaseDate : "2026-10-23", name : "Call of Duty Modern Warfare 4", PEGI : 18, mark : 13, imagePath : "public/image/codmw4_logo.png", tags : ["Combat"], description : "blablaActivision", isPin : false},
+    { editor : "Mojang", releaseDate : "2011-05-17", name : "Minecraft", PEGI : 3, mark : 17, imagePath : "public/image/minecraft_logo.png", tags : ["Aventure", "Multijoueur"], description : "blablaMojang", isPin : true},
+    { editor : "Epic Games", releaseDate : "2017-08-25", name : "Fortnite", PEGI :16, mark : 14, imagePath : "public/image/fortnite_logo.png", tags : ["Battle Royal", "Multijoueur"], description : "blablaEpic", isPin : false}
 ];
 
 const tags = [

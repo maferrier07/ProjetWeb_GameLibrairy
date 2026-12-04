@@ -2,6 +2,54 @@
 
     <a href="/" class="editorBack">← Retour au menu principal</a>
 
-    <h1 class="editorName">{{editor.name}}</h1>
+    <div class="editorHeader">
+        <h1 class="editorName">{{editor.name}}</h1>
+
+        <div class="editorInformations">
+            <p>
+                <span>Date de naissance</span>
+                {{#if editor.birthDate}}
+                    {{editor.birthDate}}
+                {{else}}
+                    Non renseignée
+                {{/if}}
+            </p>
+
+            <p>
+                <span>Nationalité</span>
+                {{#if editor.nationality}}
+                    {{editor.nationality}}
+                {{else}}
+                    Non renseignée
+                {{/if}}
+            </p>
+
+            <p>
+                <span>Nombre de jeux</span>
+                {{games.length}}
+            </p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2 class="editorGamesTitle">Jeux de cet éditeur</h2>
+
+    {{#if games.length}}
+        <div class="gamesList">
+            {{#each games}}
+                <a href="/games/{{this.id}}" class="gameCard">
+                    <div class="GameInfo">
+                        <img class="gamesImg" src="{{this.image}}" width="250" height="250"/>
+                        <h2 class="GameTitle">{{this.name}}</h2>
+                    </div>
+                </a>
+            {{/each}}
+        </div>
+    {{else}}
+        <p class="editorEmpty">
+            Aucun jeu associé à cet éditeur.
+        </p>
+    {{/if}}
 
 </main>

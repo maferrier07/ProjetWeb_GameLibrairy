@@ -1,0 +1,27 @@
+
+<div class="HeadText">
+
+<h1>Add Game Publisher</h1> <br>
+</div>
+
+<div class="Forme">
+    <div class="InForme">
+<form action="addingEditor" method="POST">
+    <b><label for="">Nom</label>
+    <input type="text" name="EName"> <br>
+
+    <label for="">Date de naissance</label>
+    <input type="number" name="EDate" min="0" max="9999"> <br>
+
+    <label for="">Nationality</label>
+    <select name="ENatio">
+        <option value="">-------------</option>
+        {{#each Natio}}
+            <option value={{this.id}}>{{this.country}}</option>
+        {{/each}}
+    </select><br></b>
+
+    <input type="submit">
+</form>
+</div>
+</div>
