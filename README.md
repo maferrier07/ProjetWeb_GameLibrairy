@@ -66,19 +66,19 @@ F2 - Liste de tous les éléments de l'entité A : http://localhost:8080/games
 
 F3 - Page de détail avec ses informations liées à l'entité A : http://localhost:8080/games/1
 
-F4 - Modification de tous les champs de l'entité A : http://localhost:8080/modifyEditor/1
+F4 - Modification de tous les champs de l'entité A : http://localhost:8080/modifyGame/1
 
 F5 - Suppression de l'entité A : http://localhost:8080/delete/editor/1
 
-F6 - Création de l'entité B : http://localhost:8080/addtag
+F6 - Création de l'entité B : http://localhost:8080/addeditor
 
-F7 - Liste de tous les élements de l'entité B : http://localhost:8080/tags
+F7 - Liste de tous les élements de l'entité B : http://localhost:8080/editors
 
-F8 - Page de détail de l'élement B : http://localhost:8080/tags/1
+F8 - Page de détail de l'élement B : http://localhost:8080/editors/1
 
-F9 - Modification de l'entité B : http://localhost:8080/modifyTag/1
+F9 - Modification de l'entité B : http://localhost:8080/modifyEditor/1
 
-F10 - Suppression de l'entité B : http://localhost:8080/delete/tag/1
+F10 - Suppression de l'entité B : http://localhost:8080/delete/editor/1
 
 F11 - Les pages qui listent les relations 1-N : 
 - http://localhost:8080/editors/1
