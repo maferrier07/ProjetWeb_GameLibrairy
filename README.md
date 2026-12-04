@@ -30,6 +30,7 @@ cd ./ProjetWeb_GameLibrairy
 # installation des dépendances
 npm run initProject
 npm run initDB
+npm run testDB
 # démarrage
 npm start
 ```
