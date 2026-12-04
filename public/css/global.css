@@ -521,6 +521,12 @@ svg.isPin {
     transform: translateY(-15px);
 }
 
+.editorLink {
+    display: block;       /* le lien occupe toute la carte */
+    text-decoration: none;
+    color: inherit;
+}
+
 /*EDITOR PAGE*/
 
 .editorPage {
@@ -681,6 +687,80 @@ svg.isPin {
 }
 
 
+/*button*/
+.headerLibrairy {
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.titleLibrairy {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 70px;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    grid-column: 2;
+}
+
+.addButton {
+    grid-column: 3;
+    display: block;
+    width : fit-content;
+    height: fit-content;
+    padding: 12px 24px;
+    margin: 20px 100px 20px auto; /* auto à gauche = collé à droite */
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #2b8fd6, #1f6fb0);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.deleteButtonCard {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+
+  padding: 6px 12px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  border-radius: 8px;
+
+}
+
+.deleteButton {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+
+  padding: 4px 10px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  border-radius: 8px;
+
+}
 
 /* FOOTER */
 footer {

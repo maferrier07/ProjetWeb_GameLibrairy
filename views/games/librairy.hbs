@@ -17,7 +17,10 @@
     </div>
 
     <div class="gamesLibrairyBody">
-        <h1 class="title">GAMES</h1>
+        <div class="headerLibrairy">
+            <h1 class="titleLibrairy">GAMES</h1>
+            <a href="/addgame" class="addButton">Add a game</a>
+        </div>
         <br>
         <div class="gamesList">
             {{#each games}}
@@ -34,6 +37,7 @@
                             <h2 class="GameTitle">{{this.name}}</h2>
                         </div>
                     </a>
+                    <a href="/delete/game/{{this.id}}" class="deleteButtonCard">delete</a>
                 </div>
                 
             {{/each}}

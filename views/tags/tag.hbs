@@ -5,18 +5,23 @@
     <h1 class="editorName">{{tag.feature}}</h1>
     <hr>
 
-
-    <div class="gamesList">
-        {{#each gamesWithTag}}
-            <div class="gameCard">
-                <a href="/games/{{this.id}}">
-                    <div class="GameInfo">
-                        <img class="gamesImg" src="{{this.image}}" alt="{{this.name}}" width="250" height="250"/>
-                        <h2 class="GameTitle">{{this.name}}</h2>
-                    </div>
-                </a>
-            </div> 
-        {{/each}}
-    </div>
+    {{#if gamesWithTag}}
+        <div class="gamesList">
+            {{#each gamesWithTag}}
+                <div class="gameCard">
+                    <a href="/games/{{this.id}}">
+                        <div class="GameInfo">
+                            <img class="gamesImg" src="{{this.image}}" alt="{{this.name}}" width="250" height="250"/>
+                            <h2 class="GameTitle">{{this.name}}</h2>
+                        </div>
+                    </a>
+                </div> 
+            {{/each}}
+        </div>
+    {{else}}
+        <p class="editorEmpty">
+            Aucun jeu associé à ce tag.
+        </p>
+    {{/if}}
 
 </main>

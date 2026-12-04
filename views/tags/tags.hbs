@@ -1,15 +1,20 @@
 <div class="librairy">
     <div class="gamesLibrairyBody">
-        <h1 class="title">TAGS</h1>
+        <div class="headerLibrairy">
+            <h1 class="titleLibrairy">TAGS</h1>
+            <a href="/addtag" class="addButton">Add a tag</a>
+        </div>
         <br>
         <div class="gamesList">
             {{#each tags}}
-                <a href="/tags/{{this.id}}" class="editorCard">
-                    <div class="GameInfo">
-                        <h2 class="GameTitle">{{this.feature}}</h2>
-                    </div>
-                </a>
-                
+                <div class="editorCard">
+                    <a href="/tags/{{this.id}}" class="editorLink">
+                        <div class="GameInfo">
+                            <h2 class="GameTitle">{{this.feature}}</h2>
+                        </div>
+                    </a>
+                    <a href="/delete/tag/{{this.id}}" class="deleteButton">delete</a>
+                </div>
             {{/each}}
         </div>
     </div>

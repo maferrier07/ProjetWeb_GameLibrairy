@@ -381,12 +381,12 @@ app.get("/delete/game/:id", async (req,res) =>{
 })
 
 app.get("/delete/tag/:id", async (req,res) =>{
-    await db.delete(gamesTable).where(eq(tagsTable.id, req.params.id));
+    await db.delete(tagsTable).where(eq(tagsTable.id, req.params.id));
     res.redirect("/");
 })
 
 app.get("/delete/editor/:id", async (req,res) =>{
-    await db.delete(gamesTable).where(eq(editorsTable.id, req.params.id));
+    await db.delete(editorsTable).where(eq(editorsTable.id, req.params.id));
     res.redirect("/");
 })
 
