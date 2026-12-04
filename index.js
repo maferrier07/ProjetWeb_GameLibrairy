@@ -427,9 +427,13 @@ app.get("/delete/editor/:id", async (req,res) =>{
     res.redirect("/");
 });
 
-app.use((err, req, res, next) => {
+app.use((req, res) => {
     console.error(err.stack);
-    res.status(500).send("Quelque chose s'est mal passé !");
+    res.status(500).send("Something gone wrong !");
+});
+
+app.use((err, req, res, next) => {
+    res.status(404).send("Ressource Not Found");
 });
 
 
