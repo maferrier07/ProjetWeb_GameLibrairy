@@ -286,7 +286,11 @@ app.post("/modifyGame/:id", async(req, res)=> {
         })
         .where(eq(gamesTable.id, req.params.id));
 
-    if (!Array.isArray(req.body.tag))
+    if (typeof(req.body.tab) === "undefined")
+    {
+        res.status(201).redirect("/");
+    }
+    else if (!Array.isArray(req.body.tag))
     {
         const modifyTagAssociation = await db
             .update(gameTags)
