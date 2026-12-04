@@ -49,7 +49,7 @@ app.get("/games", async (req, res) => {
     const games = await db
         .select()
         .from(gamesTable)
-        .orderBy(gamesTable.name);;
+        .orderBy(gamesTable.name);
 
     res.render("games/librairy", { games });
 });
@@ -102,7 +102,8 @@ app.get("/games/:id", async (req, res) => {
     // Récupération des tags du jeu
     const tags = await db
         .select({
-            name: tagsTable.feature
+            tagID: tagsTable.id,
+            tagName: tagsTable.feature
         })
         .from(gameTags)
         .innerJoin(
@@ -111,19 +112,25 @@ app.get("/games/:id", async (req, res) => {
         )
         .where(eq(gameTags.gameID, game.id));
 
-    const tagNames = [];
-
-    for (const tag of tags) {
-        tagNames.push(tag.name);
-    }
     // Affichage de la page
     res.render("games/details", {
         game,
         editor: editor || "Éditeur inconnu",
-        tags: tagNames
+        tags: tags
     });
 
 });
+
+app.get("/editors", async (req, res) => {
+    // Récupération du jeu et de son éditeur
+    const editors = await db
+        .select()
+        .from(editorsTable)
+
+    // Affichage de la page
+    res.render("editors/editors", {editors});
+
+})
 
 app.get("/editors/:id", async (req, res) => {
     const editorID = Number(req.params.id);
@@ -147,13 +154,57 @@ app.get("/editors/:id", async (req, res) => {
     }
 
     const editor = result[0];
-
     const games = await db
-        .select()
-        .from(gamesTable)
-        .where(eq(gamesTable.editorID, editorID));
+    .select()
+    .from(gamesTable)
+    .where(eq(gamesTable.editorID, editorID));
 
+    // Affichage de la page
     res.render("editors/editor", { editor, games });
+});
+
+app.get("/tags", async (req, res) => {
+    // Récupération du jeu et de son éditeur
+    const tags = await db
+        .select()
+        .from(tagsTable)
+
+    // Affichage de la page
+    res.render("tags/tags", {tags});
+})
+
+app.get("/tags/:id", async (req, res) => {
+
+    const tagID = Number(req.params.id);
+
+    // Récupération du jeu et de son éditeur
+    const result = await db
+        .select()
+        .from(tagsTable)
+        .where(eq(tagsTable.id, tagID));
+
+
+    if (result.length === 0) {
+        return res.status(404).send("Tag introuvable");
+    }
+
+    const tag = result[0];
+
+    const gamesWithTag = await db
+        .select({
+            id: gamesTable.id,
+            image: gamesTable.image,
+            name: gamesTable.name
+        })
+        .from(gameTags)
+        .innerJoin(
+            gamesTable,
+            eq(gamesTable.id, gameTags.gameID)
+        )
+        .where(eq(gameTags.tagID, tagID));
+
+    // Affichage de la page
+    res.render("tags/tag", {tag, gamesWithTag});
 });
 
 /////Modification/////

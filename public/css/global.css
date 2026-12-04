@@ -451,7 +451,7 @@ svg.isPin {
 .gameInfos {
     flex: 1;
     font-family: 'Google Sans', sans-serif;
-    border-radius: 50px;
+    border-radius: 10px;
     background-color: rgb(31, 49, 72);
     border-color: rgb(32, 39, 48);
     padding: 20px;
@@ -495,6 +495,30 @@ svg.isPin {
 
 .gameDetails a:hover{
     color: #d0d8e0;
+}
+
+/* EDITORS */
+.editorCard {
+    position: relative;
+    margin: 0;
+    margin-bottom: 20px;
+    padding: 10px;
+    width: 250px;
+    height: 50px;
+    background: rgba(23, 29, 37, 0.308);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.editorCard:hover {
+    transform: translateY(-15px);
 }
 
 /*EDITOR PAGE*/
