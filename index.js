@@ -352,18 +352,18 @@ app.get("/addgame", async (req,res) =>{
         .select()
         .from(editorsTable);
     res.render("games/addgame.hbs", {Tags , Editors});
-})
+});
 
 app.get("/addeditor", async (req,res) =>{
     const Natio = await db
         .select()
         .from(nationality);
     res.render("editors/addeditor.hbs", {Natio});
-})
+});
 
 app.get("/addtag", async (req,res) =>{
     res.render("tags/addtag.hbs");
-})
+});
 
 app.post("/addingGame", async (req,res) =>{
     const {
@@ -384,7 +384,7 @@ app.post("/addingGame", async (req,res) =>{
         image: await ImgToUrl("public/image/base_img.png") 
     });
     res.redirect("/");
-})
+});
 
 app.post("/addingEditor", async (req,res) =>{
     const {
@@ -398,7 +398,7 @@ app.post("/addingEditor", async (req,res) =>{
         nationality: ENatio
     });
     res.redirect("/");
-})
+});
 
 app.post("/addingTag", async (req,res) =>{
     const {
@@ -408,24 +408,29 @@ app.post("/addingTag", async (req,res) =>{
         feature: TFeature
     });
     res.redirect("/");
-})
+});
 
 app.get("/delete/game/:id", async (req,res) =>{
     await db.delete(gameTags).where(eq(gameTags.gameID, req.params.id));
     await db.delete(gamesTable).where(eq(gamesTable.id, req.params.id));
     res.redirect("/");
-})
+});
 
 app.get("/delete/tag/:id", async (req,res) =>{
     await db.delete(gameTags).where(eq(gameTags.tagID, req.params.id));
     await db.delete(tagsTable).where(eq(tagsTable.id, req.params.id));
     res.redirect("/");
-})
+});
 
 app.get("/delete/editor/:id", async (req,res) =>{
     await db.delete(editorsTable).where(eq(editorsTable.id, req.params.id));
     res.redirect("/");
-})
+});
+
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).send("Quelque chose s'est mal passé !");
+});
 
 
 
