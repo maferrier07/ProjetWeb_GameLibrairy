@@ -518,8 +518,102 @@ svg.isPin {
     font-family: 'Montserrat', sans-serif;
     font-size: 45px;
     margin: 25px 0 15px;
-
 }
+
+/*Page des modifications*/
+.allModificationList{
+    width:90%;
+    display: flex;
+    margin: auto;
+    gap:30px;
+}
+
+.tagList, .gameList, .editorList{
+    width : 100%;
+    text-align: center;
+    border-style: solid;
+    border-radius: 30px;
+    border-width: 2px;
+}
+
+.modifyTitle{
+    font-family: 'Montserrat', sans-serif;
+}
+
+.modifyList{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    list-style-type: none;
+    line-height: 40px;
+    text-align: left;
+    padding: 0 20px;
+}
+
+.modifyList li{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modifyEdit{
+    border: solid;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    padding: 0 10px;
+    line-height: 30px;
+    transition: border-color 0.4s ease-in-out,
+        background-color 0.4s ease-in-out,
+        border-radius 0.4s ease-in-out,
+        color 0.4s ease-in-out;
+}
+
+.modifyEdit:hover{
+    border-color: rgb(9, 197, 175);
+    background-color: rgb(17, 0, 54);
+    border-radius: 15px;
+    color:white;
+}
+
+
+/*Modification des tags*/
+.tagModification{
+    font-family: 'Montserrat', sans-serif;
+    margin: auto;
+}
+
+.modifyForm{
+    margin: auto;
+}
+
+.modifyForm label{
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/*Modification des jeux*/
+.gameModification{
+    font-family: 'Montserrat', sans-serif;
+    margin: auto;
+}
+
+.modifyGameForm{
+    margin:auto;
+}
+
+#modifyGameForm label{
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/*Modification des editeurs*/
+.editorModification{
+    font-family: 'Montserrat', sans-serif;
+    margin:auto;
+}
+
+.modifyForm{
+    margin:auto;
+}
+
+
 
 /* FOOTER */
 footer {
